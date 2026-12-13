@@ -2,7 +2,8 @@
 
 **Ephora** *(Ephemeral + Agora)* is an open-source, local-first multi-provider AI desktop application and web workspace built with Python & FastAPI. Connect **9+ free and local AI providers** — **OpenRouter**, **Google Gemini**, **GroqCloud**, **Cerebras**, **Mistral AI**, **GitHub Models**, **Hugging Face**, **Pollinations AI**, **Local Ollama**, or **any Generic OpenAI-Compatible Endpoint** — attach **local project files**, generate **AI Skills and Multi-Step Workflows**, preview **live interactive HTML/SVG/Mermaid artifacts** side-by-side, and export **multi-format AI videos (`MP4`, `WebM`, `GIF`, `HTML5`, `SVG`)**.
 
-- **Landing Page (GitHub Pages)**: [https://lordmustafa.github.io/ephora/](https://lordmustafa.github.io/ephora/)
+- **Official Website (Cloudflare)**: [https://ephora.m0stafa.dev](https://ephora.m0stafa.dev)
+- **GitHub Pages Mirror**: [https://lordmustafa.github.io/ephora/](https://lordmustafa.github.io/ephora/)
 - **Source Repository**: [https://github.com/lordmustafa/ephora](https://github.com/lordmustafa/ephora)
 
 ---
