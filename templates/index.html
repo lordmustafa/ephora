@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} — {{ app_tagline }}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=3.3" />
+</head>
+<body
+  data-app-name="{{ app_name }}"
+  data-default-model="{{ default_model }}"
+  data-has-server-key="{{ 'true' if has_server_key else 'false' }}"
+  data-has-mgmt-key="{{ 'true' if has_management_key else 'false' }}"
+>
+  <!-- Crisp Vector SVG Icon Sprite (Zero Emojis) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-sidebar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><path d="M9 6h6"/><path d="M6 9v6a3 3 0 0 0 3 3h6"/>
+    </symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="5 3 19 12 5 21 5 3"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="14" height="14" rx="2"/><polygon points="22 7 16 12 22 17 22 7"/>
+    </symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+    </symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="14" y1="3" x2="14" y2="21"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+    </symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+    </symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="6" y="6" width="12" height="12" rx="2"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+    </symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+    </symbol>
+    <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+    </symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="9" height="9" rx="1.5"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+  </svg>
+
+  <!-- Mobile / Split-Pane Drawer Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <div class="workspace-layout">
+    <!-- Main Navigation Sidebar (Every capability has its own clean dedicated view) -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-identity">
+          <img src="/static/icon.svg" alt="Ephora" class="brand-logo" />
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-name">{{ app_name }}</span>
+              <span class="zero-pill" data-i18n="zeroTracePill">خصوصية تامة</span>
+            </div>
+            <span class="brand-sub" data-i18n="tagline">مساحة ذكاء اصطناعي مفتوحة</span>
+          </div>
+        </div>
+        <button id="collapse-sidebar-btn" class="icon-btn" type="button" title="طي القائمة">
+          <svg class="ico"><use href="#i-sidebar"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-quick-actions">
+        <button id="new-chat-btn" class="btn btn-primary btn-new-chat" type="button">
+          <svg class="ico"><use href="#i-plus"/></svg>
+          <span data-i18n="newChat">محادثة جديدة</span>
+        </button>
+        <button id="cmd-palette-btn" class="icon-btn" type="button" title="⌘K">
+          <svg class="ico"><use href="#i-command"/></svg>
+        </button>
+      </div>
+
+      <!-- Dedicated, Separated Sidebar Views -->
+      <nav class="nav-list" aria-label="Workspace Modules">
+        <button class="nav-item active" data-view="chat" type="button">
+          <svg class="ico"><use href="#i-chat"/></svg>
+          <span data-i18n="navChat">المحادثة</span>
+        </button>
+        <button class="nav-item" data-view="providers" type="button">
+          <svg class="ico"><use href="#i-server"/></svg>
+          <span data-i18n="navProviders">مزودات الذكاء الاصطناعي</span>
+        </button>
+        <button class="nav-item" data-view="skills" type="button">
+          <svg class="ico"><use href="#i-layers"/></svg>
+          <span data-i18n="navSkills">المهارات الذكية</span>
+          <span id="nav-skills-count" class="nav-tag">1</span>
+        </button>
+        <button class="nav-item" data-view="workflows" type="button">
+          <svg class="ico"><use href="#i-workflow"/></svg>
+          <span data-i18n="navWorkflows">مسارات العمل</span>
+        </button>
+        <button class="nav-item" data-view="plugins" type="button">
+          <svg class="ico"><use href="#i-puzzle"/></svg>
+          <span data-i18n="navPlugins">الأدوات المساعدة</span>
+          <span id="nav-plugins-count" class="nav-tag">2</span>
+        </button>
+        <button class="nav-item" data-view="images" type="button">
+          <svg class="ico"><use href="#i-image"/></svg>
+          <span data-i18n="navImages">توليد الصور</span>
+        </button>
+        <button class="nav-item" data-view="video" type="button">
+          <svg class="ico"><use href="#i-video"/></svg>
+          <span data-i18n="navVideo">مشاهد الفيديو</span>
+        </button>
+        <button class="nav-item" data-view="activity" type="button">
+          <svg class="ico"><use href="#i-activity"/></svg>
+          <span data-i18n="navActivity">الإحصائيات</span>
+        </button>
+      </nav>
+
+      <!-- Conversation History -->
+      <div class="sidebar-threads-header">
+        <span data-i18n="conversations">المحادثات السابقة</span>
+        <span id="storage-mode-pill" class="micro-pill">على جهازك</span>
+      </div>
+      <div class="thread-search-wrap">
+        <svg class="ico search-ico"><use href="#i-search"/></svg>
+        <input id="thread-search" type="text" placeholder="ابحث في محادثاتك..." data-i18n-placeholder="searchChats" />
+      </div>
+
+      <div id="thread-list" class="thread-list" role="list"></div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button id="open-tour-btn" class="footer-action-btn highlight" type="button">
+          <svg class="ico"><use href="#i-key"/></svg>
+          <span data-i18n="interactiveGuide">ربط مفتاح مجاني</span>
+        </button>
+        <div class="footer-row">
+          <button id="settings-btn" class="footer-action-btn" type="button">
+            <svg class="ico"><use href="#i-settings"/></svg>
+            <span data-i18n="settings">الإعدادات</span>
+          </button>
+          <button id="wipe-data-btn" class="icon-btn danger-hover" type="button" title="مسح البيانات المحلية">
+            <svg class="ico"><use href="#i-trash"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Main Stage -->
+    <div class="main-stage">
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn hidden" type="button" title="القائمة">
+            <svg class="ico"><use href="#i-sidebar"/></svg>
+          </button>
+
+          <div class="provider-model-group" dir="ltr">
+            <div class="select-pill provider-pill">
+              <svg class="ico ico-sm"><use href="#i-server"/></svg>
+              <select id="provider-select" aria-label="AI Provider" dir="ltr">
+                <option value="openrouter">OpenRouter</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="groq">GroqCloud</option>
+                <option value="cerebras">Cerebras</option>
+                <option value="mistral">Mistral AI</option>
+                <option value="github">GitHub Models</option>
+                <option value="huggingface">Hugging Face</option>
+                <option value="ollama">Local Ollama</option>
+                <option value="custom">Custom API</option>
+              </select>
+            </div>
+
+            <span class="group-divider">/</span>
+
+            <div class="select-pill model-pill">
+              <select id="model-select" aria-label="Select AI Model" dir="ltr">
+                <option value="{{ default_model }}">{{ default_model }}</option>
+              </select>
+            </div>
+
+            <button id="refresh-models-btn" class="icon-btn icon-btn-sm" type="button" title="تحديث النماذج">
+              <svg class="ico ico-sm"><use href="#i-refresh"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="exit-companion-btn" class="chip-btn hidden" type="button" title="إنهاء وضع النافذة المصغرة (⌘.)">
+            <svg class="ico ico-xs"><use href="#i-minimize"/></svg>
+            <span data-i18n="exitCompanionBtn">توسيع النافذة</span>
+          </button>
+
+          <div class="topbar-menu-wrap">
+            <button id="topbar-menu-btn" class="topbar-menu-btn" type="button" aria-haspopup="true" aria-expanded="false">
+              <span id="topbar-menu-dot" class="status-dot"></span>
+              <svg class="ico ico-sm"><use href="#i-settings"/></svg>
+              <span id="topbar-menu-label" data-i18n="topbarMenuBtn">الإعدادات</span>
+              <svg class="ico ico-xs"><use href="#i-chevron-down"/></svg>
+            </button>
+
+            <div id="topbar-dropdown" class="topbar-dropdown hidden" role="menu">
+              <button id="key-badge" class="dropdown-status-row warn" type="button">
+                <span class="status-dot"></span>
+                <span id="key-badge-text">ربط المفتاح</span>
+              </button>
+
+              <div class="dropdown-divider"></div>
+
+              <div class="dropdown-field-row">
+                <span class="dropdown-field-label" data-i18n="personaMenuLabel">أسلوب المساعد</span>
+                <select id="persona-select" class="dropdown-select" aria-label="AI Persona">
+                  <option value="default" data-i18n="personaDefault">مساعد عام</option>
+                  <option value="coder" data-i18n="personaCoder">مبرمج محترف</option>
+                  <option value="architect" data-i18n="personaArchitect">مصمم واجهات</option>
+                  <option value="researcher" data-i18n="personaResearcher">باحث ومحلل</option>
+                  <option value="bilingual" data-i18n="personaBilingual">مترجم عربي / EN</option>
+                  <option value="custom" data-i18n="personaCustom">أسلوب مخصص</option>
+                </select>
+              </div>
+
+              <button id="toggle-inspector-btn" class="dropdown-action-item" type="button">
+                <svg class="ico ico-sm"><use href="#i-columns"/></svg>
+                <span id="memory-chip-label" data-i18n="inspectorBtn">الذاكرة والمعاينة</span>
+              </button>
+
+              <button id="companion-mode-btn" class="dropdown-action-item" type="button">
+                <svg class="ico ico-sm"><use href="#i-minimize"/></svg>
+                <span data-i18n="companionModeBtn">وضع المرافق المصغر</span>
+                <span class="micro-pill dropdown-end-pill">⌘.</span>
+              </button>
+
+              <button id="always-on-top-btn" class="dropdown-action-item hidden" type="button">
+                <svg class="ico ico-sm"><use href="#i-pin"/></svg>
+                <span data-i18n="alwaysOnTopBtn">تثبيت النافذة بالواجهة</span>
+              </button>
+
+              <button id="theme-toggle-btn" class="dropdown-action-item" type="button">
+                <svg id="theme-icon-svg" class="ico ico-sm"><use href="#i-sun"/></svg>
+                <span data-i18n="themeMenuLabel">تغيير المظهر</span>
+              </button>
+
+              <button id="lang-toggle-btn" class="dropdown-action-item" type="button">
+                <svg class="ico ico-sm"><use href="#i-globe"/></svg>
+                <span data-i18n="langMenuLabel">تغيير اللغة</span>
+                <span id="lang-toggle-label" class="micro-pill dropdown-end-pill">EN</span>
+              </button>
+
+              <div class="dropdown-divider"></div>
+
+              <button id="topbar-settings-btn" class="dropdown-action-item primary-item" type="button">
+                <svg class="ico ico-sm"><use href="#i-settings"/></svg>
+                <span data-i18n="allSettingsMenuBtn">فتح الإعدادات الكاملة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           VIEW 1: CHAT
+           ===================================================== -->
+      <main id="view-chat" class="app-view active">
+        <section id="messages-container" class="messages-viewport" aria-live="polite">
+          <div id="empty-state" class="welcome-hub">
+            <div class="welcome-hero">
+              <h1 data-i18n="welcomeTitle">أهلاً بك في Ephora</h1>
+              <p data-i18n="welcomeSubtitle">
+                مساحة ذكية ومجانية للمحادثة، البرمجة، وتوليد الصور — تعمل مباشرة من متصفحك بدون حفظ أي بيانات لك على السيرفر.
+              </p>
+              <div class="welcome-status-bar">
+                <button id="welcome-setup-btn" class="welcome-connect-pill" type="button">
+                  <svg class="ico ico-sm"><use href="#i-key"/></svg>
+                  <span id="welcome-connect-text" data-i18n="welcomeConnectPrompt">اضغط هنا لإضافة مفتاح مجاني خلال دقيقة</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="capability-grid">
+              <button class="cap-card" type="button" data-prompt="/artifact صمم مؤقت تركيز (Pomodoro) تفاعلي وأنيق في ملف HTML واحد لأجربه في المعاينة الحية.">
+                <div class="cap-icon-box"><svg class="ico"><use href="#i-code"/></svg></div>
+                <div class="cap-content">
+                  <strong data-i18n="cardArtifactTitle">تصميم واجهة وتجربتها مباشرة</strong>
+                  <p data-i18n="cardArtifactDesc">اطلب أي صفحة أو أداة تفاعلية وجرّبها فوراً في المعاينة الجانبية.</p>
+                </div>
+              </button>
+
+              <button class="cap-card" type="button" data-action="open-images">
+                <div class="cap-icon-box cyan"><svg class="ico"><use href="#i-image"/></svg></div>
+                <div class="cap-content">
+                  <strong data-i18n="cardImagineTitle">توليد صور مجانية</strong>
+                  <p data-i18n="cardImagineDesc">انتقل لقسم توليد الصور المخصص لرسم لوحات عالية الدقة مجاناً.</p>
+                </div>
+              </button>
+
+              <button class="cap-card" type="button" data-action="open-ai-skill-creator">
+                <div class="cap-icon-box violet"><svg class="ico"><use href="#i-sparkles"/></svg></div>
+                <div class="cap-content">
+                  <strong data-i18n="cardSkillsTitle">بناء مهارة بالذكاء الاصطناعي</strong>
+                  <p data-i18n="cardSkillsDesc">اكتب فكرة بسيطة وسيبني الذكاء الاصطناعي المتصل المهارة لك تلقائياً.</p>
+                </div>
+              </button>
+
+              <button class="cap-card" type="button" data-action="open-providers-hub">
+                <div class="cap-icon-box emerald"><svg class="ico"><use href="#i-server"/></svg></div>
+                <div class="cap-content">
+                  <strong data-i18n="cardProviderTitle">دليل المزودات والجولات التعليمية</strong>
+                  <p data-i18n="cardProviderDesc">استكشف النماذج المجانية والمدفوعة وتعلّم خطوة بخطوة كيف تفتح حساباً وتربطه.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="composer-dock">
+          <div id="slash-menu" class="slash-menu hidden" role="listbox">
+            <div class="slash-header" data-i18n="slashCommandsHeader">أوامر سريعة</div>
+            <button type="button" class="slash-item" data-cmd="/imagine ">
+              <code>/imagine</code>
+              <span data-i18n="slashImagineDesc">توليد صورة مجانية داخل المحادثة</span>
+            </button>
+            <button type="button" class="slash-item" data-cmd="/artifact ">
+              <code>/artifact</code>
+              <span data-i18n="slashArtifactDesc">تصميم واجهة HTML/SVG وعرضها في المعاينة الحية</span>
+            </button>
+            <button type="button" class="slash-item" data-cmd="/compact">
+              <code>/compact</code>
+              <span data-i18n="slashCompactDesc">تلخيص الرسائل القديمة لتخفيف الذاكرة</span>
+            </button>
+            <button type="button" class="slash-item" data-cmd="/code ">
+              <code>/code</code>
+              <span data-i18n="slashCodeDesc">كتابة كود برمجي نظيف ومنظم</span>
+            </button>
+            <button type="button" class="slash-item" data-cmd="/files">
+              <code>/files</code>
+              <span data-i18n="slashFilesDesc">استعراض وإرفاق ملفات من مجلد مشروعك المحلي</span>
+            </button>
+            <button type="button" class="slash-item" data-cmd="/clear">
+              <code>/clear</code>
+              <span data-i18n="slashClearDesc">بدء محادثة جديدة</span>
+            </button>
+          </div>
+
+          <div id="attachments-tray" class="attachments-tray hidden"></div>
+
+          <form id="chat-form" class="composer-box">
+            <textarea
+              id="chat-input"
+              rows="2"
+              placeholder="اكتب رسالتك هنا، أو اكتب / للأوامر السريعة..."
+              data-i18n-placeholder="composerPlaceholder"
+            ></textarea>
+
+            <div class="composer-toolbar">
+              <div class="composer-tools-left">
+                <input id="file-input" type="file" multiple accept="image/*,.txt,.md,.py,.js,.ts,.tsx,.jsx,.json,.csv,.html,.css,.yaml,.yml,.toml,.sql,.sh" class="hidden" />
+                <button id="attach-btn" class="tool-chip" type="button">
+                  <svg class="ico ico-sm"><use href="#i-paperclip"/></svg>
+                  <span data-i18n="attach">إرفاق ملف</span>
+                </button>
+                <button id="workspace-files-btn" class="tool-chip" type="button" title="استعراض ملفات مشروعك المحلي (⌘⇧F)">
+                  <svg class="ico ico-sm"><use href="#i-folder"/></svg>
+                  <span data-i18n="workspaceFilesBtn">ملفات المشروع</span>
+                </button>
+                <button id="voice-btn" class="tool-chip" type="button">
+                  <svg class="ico ico-sm"><use href="#i-mic"/></svg>
+                  <span data-i18n="voice">تحدث صوتياً</span>
+                </button>
+                <select id="quick-workflow-select" class="workflow-mini-select" aria-label="Run Workflow">
+                  <option value="" data-i18n="runWorkflowOpt">تشغيل مسار عمل...</option>
+                </select>
+              </div>
+
+              <div class="composer-tools-right">
+                <button id="stop-btn" class="btn btn-danger btn-with-ico hidden" type="button">
+                  <svg class="ico ico-sm"><use href="#i-stop"/></svg>
+                  <span data-i18n="stop">إيقاف</span>
+                </button>
+                <button id="send-btn" class="btn btn-primary btn-with-ico" type="submit">
+                  <span data-i18n="send">إرسال</span>
+                  <svg class="ico ico-sm"><use href="#i-send"/></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <!-- =====================================================
+           VIEW 2: SKILLS (SEPARATED: LIST VIEW vs AI CREATOR VIEW)
+           ===================================================== -->
+      <section id="view-skills" class="app-view">
+        <div class="scroll-page">
+          <div class="focused-container">
+            <div class="page-header-row">
+              <div>
+                <h2 data-i18n="skillsTitle">المهارات الذكية</h2>
+                <p class="muted" data-i18n="skillsSubtitle">
+                  المهارات المفعّلة توجه أسلوب الذكاء الاصطناعي تلقائياً في المحادثة.
+                </p>
+              </div>
+              <div class="subview-pills">
+                <button id="skills-tab-list" class="subview-pill active" type="button" data-i18n="skillsTabList">مهاراتي المحفوظة</button>
+                <button id="skills-tab-create" class="subview-pill" type="button">
+                  <svg class="ico ico-xs"><use href="#i-sparkles"/></svg>
+                  <span data-i18n="skillsTabCreate">إنشاء مهارة بالذكاء الاصطناعي</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SUB-SCREEN A: SAVED SKILLS LIST ONLY -->
+            <div id="skills-screen-list" class="sub-screen">
+              <div id="skills-list-container" class="items-stack"></div>
+            </div>
+
+            <!-- SUB-SCREEN B: AI-POWERED SKILL CREATOR ONLY -->
+            <div id="skills-screen-create" class="sub-screen hidden">
+              <!-- AI Generator Box -->
+              <div class="panel-card ai-generator-card">
+                <div class="card-title-with-ico">
+                  <div class="cap-icon-box violet"><svg class="ico"><use href="#i-sparkles"/></svg></div>
+                  <div>
+                    <h3 data-i18n="aiSkillBoxTitle">ابنِ المهارة بالذكاء الاصطناعي المتصل</h3>
+                    <p class="muted" data-i18n="aiSkillBoxDesc">
+                      صف بسطر واحد ماذا تريد من المساعد أن يفعل، وسيكتب لك اسم المهارة والأمر السريع والتعليمات الكاملة تلقائياً.
+                    </p>
+                  </div>
+                </div>
+
+                <textarea
+                  id="ai-skill-goal-input"
+                  rows="2"
+                  placeholder="مثال: أريد مهارة تراجع كود بايثون وتكتشف الأخطاء وتقترح حلاً أسرع بأسلوب مبسط..."
+                  data-i18n-placeholder="aiSkillGoalPlaceholder"
+                ></textarea>
+
+                <div class="preset-chips">
+                  <button type="button" class="skill-idea-chip style-chip" data-goal="مهارة لمراجعة الكود البرمجي واكتشاف الأخطاء واقتراح تحسينات للأداء">مراجع أكواد</button>
+                  <button type="button" class="skill-idea-chip style-chip" data-goal="مهارة لشرح المواضيع المعقدة ببساطة مع أمثلة واقعية وأسئلة قصيرة">معلم مبسّط</button>
+                  <button type="button" class="skill-idea-chip style-chip" data-goal="مهارة لصياغة رسائل رسمية ومحتوى عربي احترافي خالٍ من الأخطاء">كاتب محتوى محترف</button>
+                </div>
+
+                <div class="card-actions">
+                  <button id="generate-skill-ai-btn" class="btn btn-primary btn-with-ico" type="button">
+                    <svg class="ico ico-sm"><use href="#i-sparkles"/></svg>
+                    <span id="generate-skill-ai-label" data-i18n="generateSkillAiBtn">توليد المهارة بالذكاء الاصطناعي</span>
+                  </button>
+                </div>
+                <div id="ai-skill-status" class="verify-feedback"></div>
+              </div>
+
+              <!-- Generated / Editable Skill Preview Card -->
+              <div class="panel-card">
+                <h3 data-i18n="reviewSkillHeading">تفاصيل المهارة (يمكنك تعديلها قبل الحفظ)</h3>
+
+                <div class="field-row">
+                  <label class="field">
+                    <span data-i18n="skillNameLabel">اسم المهارة</span>
+                    <input id="skill-name-input" type="text" placeholder="سيُملأ تلقائياً أو اكتبه بنفسك..." />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="skillTriggerLabel">الأمر السريع (اختياري)</span>
+                    <input id="skill-trigger-input" type="text" placeholder="/review" />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span data-i18n="skillRulesLabel">التعليمات التي سيتبعها الذكاء الاصطناعي</span>
+                  <textarea id="skill-rules-input" rows="5" placeholder="ستظهر التعليمات المولّدة هنا لتراجعها أو تحفظها مباشرة..."></textarea>
+                </label>
+
+                <div class="card-actions">
+                  <button id="save-skill-btn" class="btn btn-primary btn-with-ico" type="button">
+                    <svg class="ico ico-sm"><use href="#i-check"/></svg>
+                    <span data-i18n="saveSkillBtn">حفظ وتفعيل المهارة</span>
+                  </button>
+                  <button id="cancel-skill-btn" class="btn btn-ghost" type="button" data-i18n="backToListBtn">العودة للقائمة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 3: WORKFLOWS (SEPARATED: LIST VIEW vs CREATOR VIEW)
+           ===================================================== -->
+      <section id="view-workflows" class="app-view">
+        <div class="scroll-page">
+          <div class="focused-container">
+            <div class="page-header-row">
+              <div>
+                <h2 data-i18n="workflowsTitle">مسارات العمل المتسلسلة</h2>
+                <p class="muted" data-i18n="workflowsSubtitle">
+                  قسّم المهام الكبيرة إلى خطوات متتالية ينفذها الذكاء الاصطناعي تلقائياً داخل المحادثة.
+                </p>
+              </div>
+              <div class="subview-pills">
+                <button id="wf-tab-list" class="subview-pill active" type="button" data-i18n="wfTabList">المسارات الجاهزة</button>
+                <button id="wf-tab-create" class="subview-pill" type="button">
+                  <svg class="ico ico-xs"><use href="#i-plus"/></svg>
+                  <span data-i18n="wfTabCreate">تصميم مسار جديد</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SUB-SCREEN A: WORKFLOWS LIST ONLY -->
+            <div id="wf-screen-list" class="sub-screen">
+              <div id="workflows-list-container" class="items-stack"></div>
+            </div>
+
+            <!-- SUB-SCREEN B: AI-POWERED WORKFLOW CREATOR ONLY -->
+            <div id="wf-screen-create" class="sub-screen hidden">
+              <!-- AI Workflow Generator Box -->
+              <div class="panel-card ai-generator-card">
+                <div class="card-title-with-ico">
+                  <div class="cap-icon-box violet"><svg class="ico"><use href="#i-sparkles"/></svg></div>
+                  <div>
+                    <h3 data-i18n="aiWfBoxTitle">ابنِ مسار العمل بالذكاء الاصطناعي المتصل</h3>
+                    <p class="muted" data-i18n="aiWfBoxDesc">
+                      صف المهمة بسطر واحد، وسيقسّمها الذكاء الاصطناعي المتصل إلى خطوات متسلسلة جاهزة للحفظ والتشغيل.
+                    </p>
+                  </div>
+                </div>
+
+                <textarea
+                  id="ai-wf-goal-input"
+                  rows="2"
+                  placeholder="مثال: أريد مسار عمل يحوّل أي فكرة مشروع إلى خطة تقنية، ثم كود كامل، ثم مراجعة وتحسين..."
+                  data-i18n-placeholder="aiWfGoalPlaceholder"
+                ></textarea>
+
+                <div class="preset-chips">
+                  <button type="button" class="wf-idea-chip style-chip" data-goal="مسار عمل يبدأ بتحليل المتطلبات البرمجية، ثم كتابة الكود الكامل، ثم مراجعته وتحسين الأداء">بناء ميزة برمجية ومراجعتها</button>
+                  <button type="button" class="wf-idea-chip style-chip" data-goal="مسار عمل يضع هيكل مقال احترافي حول الموضوع، ثم يكتب المقال بالكامل، ثم يدققه لغوياً ويستخرج ملخصاً">كتابة مقال احترافي وتدقيقه</button>
+                  <button type="button" class="wf-idea-chip style-chip" data-goal="مسار عمل يحلل أسباب المشكلة، ثم يقترح 3 حلول عملية مع مقارنة بينها، ثم يضع خطة تنفيذ واضحة">تحليل مشكلة وخطة حل</button>
+                </div>
+
+                <div class="card-actions">
+                  <button id="generate-wf-ai-btn" class="btn btn-primary btn-with-ico" type="button">
+                    <svg class="ico ico-sm"><use href="#i-sparkles"/></svg>
+                    <span data-i18n="generateWfAiBtn">توليد المسار بالذكاء الاصطناعي</span>
+                  </button>
+                </div>
+                <div id="ai-wf-status" class="verify-feedback"></div>
+              </div>
+
+              <!-- Generated / Editable Workflow Preview Card -->
+              <div class="panel-card">
+                <h3 data-i18n="reviewWfHeading">خطوات المسار (يمكنك تعديلها قبل الحفظ)</h3>
+                <div class="field-row">
+                  <label class="field">
+                    <span data-i18n="wfNameLabel">اسم المسار</span>
+                    <input id="wf-name-input" type="text" placeholder="مثال: تحويل فكرة إلى خطة ثم واجهة جاهزة" />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="wfDescLabel">وصف قصير</span>
+                    <input id="wf-desc-input" type="text" placeholder="ينفذ المهمة على خطوات مرتبة" />
+                  </label>
+                </div>
+
+                <div id="wf-steps-editor" class="wf-steps-editor"></div>
+
+                <div class="card-actions">
+                  <button id="add-wf-step-btn" class="btn btn-secondary btn-sm btn-with-ico" type="button">
+                    <svg class="ico ico-xs"><use href="#i-plus"/></svg>
+                    <span data-i18n="addWfStepBtn">إضافة خطوة</span>
+                  </button>
+                  <button id="save-wf-btn" class="btn btn-primary btn-with-ico" type="button">
+                    <svg class="ico ico-sm"><use href="#i-check"/></svg>
+                    <span data-i18n="saveWfBtn">حفظ المسار</span>
+                  </button>
+                  <button id="cancel-wf-btn" class="btn btn-ghost" type="button" data-i18n="backToListBtn">العودة للقائمة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 4: ULTRA-SIMPLE SMART TOOLS (SIMPLIFIED PLUGINS)
+           ===================================================== -->
+      <section id="view-plugins" class="app-view">
+        <div class="scroll-page">
+          <div class="focused-container">
+            <div class="page-header-row">
+              <div>
+                <h2 data-i18n="pluginsTitle">الأدوات المساعدة الذكية</h2>
+                <p class="muted" data-i18n="pluginsSubtitle">
+                  قدرات جاهزة بضغطة زر واحدة — فعّل ما تحتاجه ليستخدمه المساعد تلقائياً في محادثاتك.
+                </p>
+              </div>
+            </div>
+
+            <div id="plugins-list-container" class="simple-tools-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 5: DEDICATED FREE IMAGE GENERATION VIEW ONLY
+           ===================================================== -->
+      <section id="view-images" class="app-view">
+        <div class="scroll-page">
+          <div class="focused-container">
+            <div class="page-header-row">
+              <div>
+                <h2 data-i18n="imagesPageTitle">توليد الصور حسب المزود</h2>
+                <p class="muted" data-i18n="imagesPageSubtitle">
+                  اختر المزود والنموذج المناسب لرسم صور ولوحات عالية الدقة مباشرة في متصفحك بدون حفظ أي ملفات على السيرفر.
+                </p>
+              </div>
+              <button id="img-provider-badge" class="status-pill ok" type="button">
+                <span class="dot"></span>
+                <span id="img-provider-badge-text">Pollinations • جاهز</span>
+              </button>
+            </div>
+
+            <div class="panel-card">
+              <div class="media-controls-grid">
+                <label class="field">
+                  <span data-i18n="imageProviderLabel">مزود الصور</span>
+                  <select id="img-provider-select"></select>
+                </label>
+
+                <div class="field">
+                  <span data-i18n="imageEngineLabel">نموذج الرسم</span>
+                  <div class="select-with-refresh">
+                    <select id="img-model-select"></select>
+                    <button id="refresh-img-models-btn" class="icon-btn icon-btn-sm" type="button" title="تحديث النماذج">
+                      <svg class="ico ico-sm"><use href="#i-refresh"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <label class="field">
+                  <span data-i18n="aspectRatioLabel">المقاس</span>
+                  <select id="img-ratio">
+                    <option value="1024x1024">مربع 1:1</option>
+                    <option value="1280x720">عريض 16:9</option>
+                    <option value="720x1280">طولي 9:16</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span data-i18n="visualPromptLabel">وصف الصورة المطلوبة</span>
+                <textarea id="img-prompt" rows="3" placeholder="اكتب وصف الصورة والإضاءة والأسلوب..."></textarea>
+              </label>
+
+              <div class="preset-chips">
+                <button type="button" class="style-chip" data-style="cinematic lighting, 8k photorealistic, 35mm lens">سينمائي واقعي</button>
+                <button type="button" class="style-chip" data-style="minimalist vector illustration, clean flat design">رسم فيكتور بسيط</button>
+                <button type="button" class="style-chip" data-style="futuristic neon atmosphere, volumetric fog, 3d render">مستقبلي ثلاثي الأبعاد</button>
+                <button type="button" class="style-chip" data-style="clean product photography, soft lighting, sharp detail">تصوير منتجات</button>
+              </div>
+
+              <label class="field">
+                <span data-i18n="negativePromptLabel">استبعاد عناصر (اختياري)</span>
+                <input id="img-negative" type="text" placeholder="تشويش، علامة مائية..." />
+              </label>
+
+              <div class="card-actions">
+                <button id="enhance-img-prompt-btn" class="btn btn-secondary btn-with-ico" type="button">
+                  <svg class="ico ico-sm"><use href="#i-sparkles"/></svg>
+                  <span data-i18n="enhancePromptBtn">تحسين الوصف بالذكاء الاصطناعي</span>
+                </button>
+                <button id="generate-img-btn" class="btn btn-primary btn-with-ico" type="button">
+                  <svg class="ico ico-sm"><use href="#i-image"/></svg>
+                  <span data-i18n="generateImgBtn">إنشاء الصورة</span>
+                </button>
+              </div>
+
+              <div id="img-result-box" class="media-preview-box">
+                <span class="muted" data-i18n="imgPreviewHint">ستظهر الصورة هنا فور اكتمالها.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 6: DEDICATED VIDEO GENERATOR & SCENE DIRECTOR VIEW ONLY
+           ===================================================== -->
+      <section id="view-video" class="app-view">
+        <div class="scroll-page">
+          <div class="focused-container">
+            <div class="page-header-row">
+              <div>
+                <h2 data-i18n="videoDirectorHeading">توليد ومشاهد الفيديو حسب المزود</h2>
+                <p class="muted" data-i18n="videoDirectorDesc">
+                  اختر المزود والنموذج لتوليد مشهد فيديو متحرك تفاعلي أو فيديو MP4 مباشر مع سيناريو الإخراج وحركة الكاميرا.
+                </p>
+              </div>
+              <button id="vid-provider-badge" class="status-pill ok" type="button">
+                <span class="dot"></span>
+                <span id="vid-provider-badge-text">متصل</span>
+              </button>
+            </div>
+
+            <div class="panel-card">
+              <div class="media-controls-grid">
+                <label class="field">
+                  <span data-i18n="videoProviderLabel">مزود الفيديو</span>
+                  <select id="vid-provider-select"></select>
+                </label>
+
+                <div class="field">
+                  <span data-i18n="videoModelLabel">نموذج الفيديو</span>
+                  <div class="select-with-refresh">
+                    <select id="vid-model-select"></select>
+                    <button id="refresh-vid-models-btn" class="icon-btn icon-btn-sm" type="button" title="تحديث النماذج">
+                      <svg class="ico ico-sm"><use href="#i-refresh"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <label class="field">
+                  <span data-i18n="videoRatioLabel">الأبعاد</span>
+                  <select id="vid-ratio">
+                    <option value="1280x720">عريض 16:9</option>
+                    <option value="720x1280">طولي 9:16</option>
+                    <option value="1024x1024">مربع 1:1</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span data-i18n="sceneConceptLabel">فكرة الفيديو والمشهد</span>
+                <textarea id="video-idea-input" rows="3" placeholder="مثال: لقطة جوية هادئة فوق أمواج البحر وقت الغروب مع طيور تحلق في الأفق..."></textarea>
+              </label>
+
+              <div class="preset-chips">
+                <button type="button" class="video-preset-chip style-chip" data-idea="غروب شمس سينمائي فوق أمواج البحر المتلألئة مع حركة كاميرا بطيئة وسحب متحركة">غروب فوق البحر</button>
+                <button type="button" class="video-preset-chip style-chip" data-idea="مدينة مستقبلية مضيئة بألوان النيون ليلاً مع مطر خفيف ومركبات تتحرك في السماء">مدينة مستقبلية ليلاً</button>
+                <button type="button" class="video-preset-chip style-chip" data-idea="مركبة فضائية تعبر سديماً مضيئاً بين النجوم والكواكب في الفضاء العميق">رحلة في الفضاء</button>
+              </div>
+
+              <div class="card-actions">
+                <button id="craft-video-prompt-btn" class="btn btn-primary btn-with-ico" type="button">
+                  <svg class="ico ico-sm"><use href="#i-video"/></svg>
+                  <span data-i18n="buildStoryboardBtn">إنشاء الفيديو والمشهد</span>
+                </button>
+              </div>
+
+              <div id="video-storyboard-output" class="storyboard-box">
+                <span class="muted" data-i18n="storyboardHint">سيظهر مشغل الفيديو والمشهد المتحرك مع سيناريو الإخراج هنا.</span>
+              </div>
+
+              <div class="video-spaces-list">
+                <div class="spaces-title" data-i18n="freeVideoSpacesLabel">روابط إضافية لمنصات الفيديو السحابية المفتوحة:</div>
+                <div class="spaces-links">
+                  <a href="https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster" target="_blank" rel="noopener noreferrer" class="space-link">
+                    <svg class="ico ico-xs"><use href="#i-external"/></svg> Alibaba Wan 2.2
+                  </a>
+                  <a href="https://huggingface.co/spaces/Lightricks/LTX-2.5" target="_blank" rel="noopener noreferrer" class="space-link">
+                    <svg class="ico ico-xs"><use href="#i-external"/></svg> Lightricks LTX-2.5
+                  </a>
+                  <a href="https://huggingface.co/spaces/multimodalart/Hunyuan-Video-1-5" target="_blank" rel="noopener noreferrer" class="space-link">
+                    <svg class="ico ico-xs"><use href="#i-external"/></svg> HunyuanVideo 1.5
+                  </a>
+                  <a href="https://huggingface.co/spaces?category=video-generation" target="_blank" rel="noopener noreferrer" class="space-link">
+                    <svg class="ico ico-xs"><use href="#i-external"/></svg> جميع منصات الفيديو
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 7: USAGE STATS (SEPARATED: LOCAL vs OPENROUTER CLOUD)
+           ===================================================== -->
+      <section id="view-activity" class="app-view">
+        <div class="scroll-page">
+          <div class="focused-container">
+            <div class="page-header-row">
+              <div>
+                <h2 data-i18n="navActivity">الإحصائيات</h2>
+                <p class="muted" data-i18n="localTelemetrySub">تابع استهلاكك المحلي على جهازك أو سجل حساب OpenRouter.</p>
+              </div>
+              <div class="subview-pills">
+                <button id="stats-tab-local" class="subview-pill active" type="button" data-i18n="statsTabLocal">إحصائيات جهازي</button>
+                <button id="stats-tab-cloud" class="subview-pill" type="button" data-i18n="statsTabCloud">سجل حساب OpenRouter</button>
+              </div>
+            </div>
+
+            <!-- SUB-SCREEN A: LOCAL DEVICE STATS ONLY -->
+            <div id="stats-screen-local" class="sub-screen">
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <span class="stat-label" data-i18n="statPromptsLabel">عدد الرسائل</span>
+                  <strong id="local-stat-msgs">0</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label" data-i18n="statTokensLabel">إجمالي التوكنات</span>
+                  <strong id="local-stat-tokens">0</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label" data-i18n="statSpeedLabel">متوسط سرعة الرد</span>
+                  <strong id="local-stat-speed">—</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label" data-i18n="statImagesLabel">الصور المنشأة</span>
+                  <strong id="local-stat-images">0</strong>
+                </div>
+              </div>
+
+              <div>
+                <button id="reset-telemetry-btn" class="btn btn-ghost btn-sm" type="button" data-i18n="resetStatsBtn">تصفير العدادات المحلية</button>
+              </div>
+            </div>
+
+            <!-- SUB-SCREEN B: OPENROUTER CLOUD ACTIVITY ONLY -->
+            <div id="stats-screen-cloud" class="sub-screen hidden">
+              <div class="panel-card">
+                <div class="activity-filters">
+                  <input id="activity-date" type="date" aria-label="التاريخ" />
+                  <label class="checkbox-inline">
+                    <input id="activity-group-workspace" type="checkbox" />
+                    <span data-i18n="groupByWorkspaceLabel">تجميع حسب مساحة العمل</span>
+                  </label>
+                  <button id="load-activity-btn" class="btn btn-primary btn-sm" type="button" data-i18n="fetchActivityBtn">تحديث السجل</button>
+                </div>
+
+                <div id="activity-alert" class="alert hidden"></div>
+
+                <div class="stats-grid">
+                  <div class="stat-card">
+                    <span class="stat-label" data-i18n="cloudReqLabel">إجمالي الطلبات</span>
+                    <strong id="stat-requests">—</strong>
+                  </div>
+                  <div class="stat-card">
+                    <span class="stat-label" data-i18n="promptTokLabel">توكنات الأسئلة</span>
+                    <strong id="stat-prompt-tokens">—</strong>
+                  </div>
+                  <div class="stat-card">
+                    <span class="stat-label" data-i18n="compTokLabel">توكنات الردود</span>
+                    <strong id="stat-completion-tokens">—</strong>
+                  </div>
+                  <div class="stat-card">
+                    <span class="stat-label" data-i18n="totalSpendLabel">التكلفة بالدولار</span>
+                    <strong id="stat-spend">—</strong>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="activity-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Model</th>
+                        <th>Provider</th>
+                        <th>Requests</th>
+                        <th>Prompt</th>
+                        <th>Completion</th>
+                        <th>Reasoning</th>
+                        <th>USD</th>
+                      </tr>
+                    </thead>
+                    <tbody id="activity-tbody">
+                      <tr>
+                        <td colspan="8" class="empty-cell" data-i18n="emptyActivityTable">اضغط "تحديث السجل" لعرض بيانات حسابك.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 8: AI PROVIDERS HUB (SEPARATED: DIRECTORY vs MODELS vs GUIDED TOUR)
+           ===================================================== -->
+      <section id="view-providers" class="app-view">
+        <div class="scroll-page">
+          <div class="focused-container providers-container">
+            <!-- SUB-SCREEN 1: PROVIDERS DIRECTORY -->
+            <div id="prov-screen-directory" class="sub-screen">
+              <div class="page-header-row">
+                <div>
+                  <h2 data-i18n="providersHubTitle">مزودات الذكاء الاصطناعي</h2>
+                  <p class="muted" data-i18n="providersHubSubtitle">
+                    تعرف على كل مزود وما يقدمه من نماذج مجانية ومدفوعة، واتبع الجولة التعليمية المبسطة لفتح حساب وربطه خطوة بخطوة.
+                  </p>
+                </div>
+              </div>
+
+              <div id="providers-directory-grid" class="providers-hub-grid"></div>
+            </div>
+
+            <!-- SUB-SCREEN 2: FOCUSED SINGLE-PROVIDER EXPLORER (MODELS TAB vs WALKTHROUGH TAB) -->
+            <div id="prov-screen-detail" class="sub-screen hidden">
+              <div class="page-header-row prov-detail-header">
+                <div class="prov-detail-title-wrap">
+                  <button id="prov-back-btn" class="btn btn-secondary btn-sm btn-with-ico" type="button">
+                    <svg class="ico ico-xs"><use href="#i-sidebar"/></svg>
+                    <span data-i18n="backToProvidersBtn">كل المزودات</span>
+                  </button>
+                  <div>
+                    <div class="prov-heading-row">
+                      <h2 id="prov-detail-title">OpenRouter</h2>
+                      <span id="prov-detail-status" class="zero-pill">متصل</span>
+                    </div>
+                    <p id="prov-detail-summary" class="muted"></p>
+                  </div>
+                </div>
+
+                <div class="subview-pills">
+                  <button id="prov-tab-models" class="subview-pill active" type="button" data-i18n="provTabModels">النماذج المجانية والمدفوعة</button>
+                  <button id="prov-tab-guide" class="subview-pill" type="button" data-i18n="provTabGuide">جولة فتح الحساب والربط</button>
+                </div>
+              </div>
+
+              <!-- PANE A: FREE & PAID MODELS EXPLORER ONLY -->
+              <div id="prov-pane-models" class="sub-screen">
+                <div class="prov-models-toolbar">
+                  <div class="subview-pills">
+                    <button id="prov-filter-all" class="subview-pill active" type="button" data-i18n="filterAllModels">الكل</button>
+                    <button id="prov-filter-free" class="subview-pill" type="button" data-i18n="filterFreeModels">المجانية فقط</button>
+                    <button id="prov-filter-paid" class="subview-pill" type="button" data-i18n="filterPaidModels">المدفوعة والمتقدمة</button>
+                  </div>
+                  <button id="prov-refresh-models-btn" class="btn btn-secondary btn-sm btn-with-ico" type="button">
+                    <svg class="ico ico-xs"><use href="#i-refresh"/></svg>
+                    <span data-i18n="refreshModelsListBtn">تحديث القائمة</span>
+                  </button>
+                </div>
+
+                <div id="prov-free-section" class="panel-card prov-tier-section">
+                  <div class="prov-tier-head">
+                    <div class="prov-heading-row">
+                      <h3 data-i18n="freeModelsHeading">النماذج المجانية المتاحة</h3>
+                      <span id="prov-free-count" class="zero-pill">0</span>
+                    </div>
+                    <p id="prov-free-note" class="muted"></p>
+                  </div>
+                  <div id="prov-free-models-grid" class="prov-models-grid"></div>
+                </div>
+
+                <div id="prov-paid-section" class="panel-card prov-tier-section">
+                  <div class="prov-tier-head">
+                    <div class="prov-heading-row">
+                      <h3 data-i18n="paidModelsHeading">النماذج المدفوعة والمتقدمة</h3>
+                      <span id="prov-paid-count" class="micro-pill">0</span>
+                    </div>
+                    <p id="prov-paid-note" class="muted"></p>
+                  </div>
+                  <div id="prov-paid-models-grid" class="prov-models-grid"></div>
+                </div>
+              </div>
+
+              <!-- PANE B: INTERACTIVE STEP-BY-STEP ACCOUNT & CONNECTION WALKTHROUGH ONLY -->
+              <div id="prov-pane-guide" class="sub-screen hidden">
+                <div class="panel-card prov-tour-card">
+                  <div id="prov-tour-stepper" class="prov-tour-stepper" role="tablist"></div>
+
+                  <div id="prov-tour-step-body" class="prov-tour-step-body"></div>
+
+                  <div id="prov-tour-connect-box" class="prov-tour-connect-box hidden">
+                    <div id="prov-tour-url-fields" class="field-row hidden">
+                      <label class="field">
+                        <span data-i18n="baseUrlLabel">رابط الخدمة (Base URL)</span>
+                        <input id="prov-tour-base-url" type="text" dir="ltr" placeholder="https://api.example.com/v1" />
+                      </label>
+                      <label class="field">
+                        <span data-i18n="defaultModelIdLabel">اسم النموذج الافتراضي</span>
+                        <input id="prov-tour-custom-model" type="text" dir="ltr" placeholder="llama3.2" />
+                      </label>
+                    </div>
+
+                    <div id="prov-tour-key-field-wrap" class="field">
+                      <span data-i18n="apiKeyFieldLabel">مفتاح API (يُحفظ في متصفحك فقط)</span>
+                      <div class="inline-key-row">
+                        <input id="prov-tour-key-input" type="password" dir="ltr" placeholder="sk-..." autocomplete="off" />
+                        <button id="prov-tour-verify-btn" class="btn btn-primary" type="button" data-i18n="verifyConnectBtn">تفعيل المفتاح</button>
+                      </div>
+                    </div>
+
+                    <div id="prov-tour-feedback" class="verify-feedback"></div>
+                  </div>
+
+                  <div class="prov-tour-nav">
+                    <button id="prov-step-prev-btn" class="btn btn-secondary" type="button" data-i18n="prevStepBtn">الخطوة السابقة</button>
+                    <div class="wiz-spacer"></div>
+                    <button id="prov-tour-use-btn" class="btn btn-secondary btn-with-ico hidden" type="button">
+                      <svg class="ico ico-sm"><use href="#i-chat"/></svg>
+                      <span data-i18n="useProviderInChatBtn">استخدام المزود في المحادثة</span>
+                    </button>
+                    <button id="prov-step-next-btn" class="btn btn-primary" type="button" data-i18n="nextStepBtn">الخطوة التالية</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         SIDE INSPECTOR: 3 SEPARATE SINGLE-PURPOSE TABS
+         (1. MEMORY ONLY | 2. ACTIVE SKILLS/TOOLS ONLY | 3. LIVE PREVIEW ONLY)
+         ========================================================= -->
+    <aside id="side-inspector" class="side-inspector collapsed" aria-label="Side Inspector">
+      <div class="inspector-topbar">
+        <div class="inspector-segmented" role="tablist">
+          <button id="insp-tab-memory" class="insp-seg-btn active" data-insp-tab="memory" type="button">
+            <span data-i18n="inspTabMemory">الذاكرة</span>
+          </button>
+          <button id="insp-tab-tools" class="insp-seg-btn" data-insp-tab="tools" type="button">
+            <span data-i18n="inspTabTools">المفعل حالياً</span>
+          </button>
+          <button id="insp-tab-preview" class="insp-seg-btn" data-insp-tab="preview" type="button">
+            <span data-i18n="inspTabPreview">المعاينة</span>
+          </button>
+        </div>
+        <button id="close-inspector-btn" class="icon-btn icon-btn-sm" type="button" title="إغلاق">
+          <svg class="ico ico-xs"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <!-- TAB 1: MEMORY ONLY -->
+      <div id="insp-pane-memory" class="inspector-pane">
+        <div class="calm-card">
+          <div class="calm-card-head">
+            <strong data-i18n="ctxMemoryLabel">ذاكرة المحادثة الحالية</strong>
+            <span id="mem-ctx-status" class="calm-status-pill" data-i18n="memHealthy">مساحة ممتازة</span>
+          </div>
+
+          <div class="calm-progress">
+            <div id="mem-ctx-fill" class="calm-progress-fill" style="width: 2%"></div>
+          </div>
+
+          <div class="calm-metrics-grid">
+            <div class="calm-metric-box">
+              <span data-i18n="memUsed">المستخدم</span>
+              <strong id="mem-ctx-used">0</strong>
+            </div>
+            <div class="calm-metric-box">
+              <span data-i18n="memRemaining">المتبقي</span>
+              <strong id="mem-ctx-rem">131,072</strong>
+            </div>
+          </div>
+
+          <div class="calm-sub-row">
+            <span data-i18n="browserStorageSimple">تخزين المتصفح:</span>
+            <span id="mem-storage-summary">خفيف (14 KB من 5 MB)</span>
+          </div>
+          <div id="mem-vault-row" class="calm-sub-row">
+            <span data-i18n="localVaultSimple">خزنة JSON المحلية:</span>
+            <span id="mem-vault-summary" class="vault-inline-tag">~/.ephora/session_vault.json</span>
+          </div>
+        </div>
+
+        <div class="calm-card">
+          <strong class="calm-section-label" data-i18n="memSaverTitle">توفير الذاكرة التلقائي</strong>
+          <select id="mem-window-select" aria-label="Memory Saver Mode">
+            <option value="6" data-i18n="win6">توفير عالٍ (آخر 6 رسائل)</option>
+            <option value="12" selected data-i18n="win12">متوازن — موصى به (آخر 12)</option>
+            <option value="24" data-i18n="win24">واسع (آخر 24 رسالة)</option>
+            <option value="999" data-i18n="winAll">إرسال كامل المحادثة</option>
+          </select>
+
+          <button id="free-memory-btn" class="btn btn-secondary btn-sm btn-with-ico" type="button">
+            <svg class="ico ico-xs"><use href="#i-sparkles"/></svg>
+            <span data-i18n="freeMemoryBtn">تخفيف الذاكرة وتلخيص القديم</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: ACTIVE SKILLS & TOOLS ONLY -->
+      <div id="insp-pane-tools" class="inspector-pane hidden">
+        <div class="calm-card">
+          <strong class="calm-section-label" data-i18n="activeExtensionsTitle">المهارات والأدوات المفعّلة بهذه المحادثة</strong>
+          <div id="chat-active-extensions" class="active-ext-list"></div>
+          <div class="ext-quick-links">
+            <button type="button" class="link-chip" data-jump-view="skills" data-i18n="manageSkillsLink">المهارات</button>
+            <button type="button" class="link-chip" data-jump-view="plugins" data-i18n="managePluginsLink">الأدوات</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LIVE PREVIEW ONLY -->
+      <div id="insp-pane-preview" class="inspector-pane inspector-preview-pane hidden">
+        <div class="preview-toolbar">
+          <div class="preview-mode-pills">
+            <button class="artifact-tab active" data-art-tab="preview" type="button" data-i18n="livePreviewTab">العرض الحي</button>
+            <button class="artifact-tab" data-art-tab="code" type="button" data-i18n="sourceCodeTab">الكود</button>
+          </div>
+          <div class="preview-actions">
+            <button id="artifact-copy-btn" class="icon-btn icon-btn-sm" type="button" title="نسخ الكود">
+              <svg class="ico ico-xs"><use href="#i-copy"/></svg>
+            </button>
+            <button id="artifact-download-btn" class="icon-btn icon-btn-sm" type="button" title="تحميل الملف">
+              <svg class="ico ico-xs"><use href="#i-download"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="artifact-empty-hint" class="preview-empty-state">
+          <div class="preview-empty-icon"><svg class="ico"><use href="#i-code"/></svg></div>
+          <strong data-i18n="previewEmptyTitle">لا توجد معاينة مفتوحة حالياً</strong>
+          <p data-i18n="previewEmptyDesc">
+            عندما تطلب من الذكاء الاصطناعي تصميم صفحة HTML أو رسم SVG، ستظهر نتيجته التفاعلية هنا مباشرة لتجربها بنفسك.
+          </p>
+        </div>
+
+        <div id="artifact-stage-wrap" class="artifact-body hidden">
+          <iframe id="artifact-iframe" class="artifact-iframe" sandbox="allow-scripts" title="Live Preview"></iframe>
+          <pre id="artifact-code-view" class="artifact-code-view hidden"><code></code></pre>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL 1: SEQUENTIAL 2-SCREEN ONBOARDING (ONE STEP AT A TIME!) -->
+  <div id="tour-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div class="modal modal-onboarding">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="cap-icon-box"><svg class="ico"><use href="#i-key"/></svg></div>
+          <div>
+            <h3 id="tour-title" data-i18n="wizardTitle">ربط مفتاح الذكاء الاصطناعي المجاني</h3>
+            <span id="tour-step-indicator" class="muted">الخطوة 1 من 2</span>
+          </div>
+        </div>
+        <button id="close-tour-btn" class="icon-btn icon-btn-sm" type="button">
+          <svg class="ico ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body onboarding-body">
+        <!-- SCREEN 1 ONLY: CHOOSE PROVIDER -->
+        <div id="onboard-screen-1" class="onboard-block">
+          <strong data-i18n="wizStep1Heading">اختر المزود المجاني للمتابعة:</strong>
+          <div id="wizard-featured-grid" class="featured-providers-grid"></div>
+          <div class="more-providers-row">
+            <span class="muted" data-i18n="moreProvidersLabel">مزودات إضافية أو رابط خاص:</span>
+            <select id="wizard-more-select" class="compact-select"></select>
+          </div>
+        </div>
+
+        <!-- SCREEN 2 ONLY: GET KEY & ACTIVATE -->
+        <div id="onboard-screen-2" class="onboard-block hidden">
+          <div class="onboard-back-row">
+            <strong id="wiz-provider-heading">ربط OpenRouter</strong>
+            <button id="onboard-back-btn" class="btn btn-ghost btn-sm" type="button" data-i18n="changeProviderBtn">تغيير المزود</button>
+          </div>
+
+          <div class="onboard-guide-box">
+            <ol id="wiz-steps-list" class="clean-steps-list"></ol>
+            <a id="wiz-get-key-link" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-with-ico">
+              <span data-i18n="openKeyPageBtn">فتح صفحة استخراج المفتاح المجاني</span>
+              <svg class="ico ico-xs"><use href="#i-external"/></svg>
+            </a>
+          </div>
+
+          <div id="wiz-custom-url-wrap" class="field-row hidden">
+            <label class="field">
+              <span data-i18n="baseUrlLabel">رابط الخدمة (Base URL)</span>
+              <input id="wiz-base-url-input" type="text" placeholder="https://api.example.com/v1" />
+            </label>
+            <label class="field">
+              <span data-i18n="defaultModelIdLabel">اسم النموذج</span>
+              <input id="wiz-custom-model-input" type="text" placeholder="llama3.2" />
+            </label>
+          </div>
+
+          <div class="inline-key-row">
+            <input id="tour-api-key-input" type="password" placeholder="الصق المفتاح هنا..." autocomplete="off" />
+            <button id="tour-verify-btn" class="btn btn-primary btn-with-ico" type="button">
+              <svg class="ico ico-sm"><use href="#i-check"/></svg>
+              <span data-i18n="verifyConnectBtn">تفعيل المفتاح</span>
+            </button>
+          </div>
+          <div id="tour-verify-status" class="verify-feedback"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="privacy-footnote">
+          <svg class="ico ico-xs"><use href="#i-shield"/></svg>
+          <span data-i18n="onboardPrivacyNote">مفتاحك يُحفظ في متصفحك فقط ولا يُرسل لأي قاعدة بيانات.</span>
+        </span>
+        <button id="onboard-next-btn" class="btn btn-primary" type="button" data-i18n="wizNextBtn">التالي</button>
+        <button id="finish-tour-btn" class="btn btn-ghost hidden" type="button" data-i18n="wizFinishBtn">إغلاق والمتابعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CLEAN TABBED SETTINGS -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal modal-settings">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="ico"><use href="#i-settings"/></svg>
+          <div>
+            <h3 id="settings-title" data-i18n="settingsModalTitle">الإعدادات</h3>
+            <span class="muted" data-i18n="settingsModalSub">التحكم بالمزودين، أسلوب الرد، والخصوصية.</span>
+          </div>
+        </div>
+        <button id="close-settings-btn" class="icon-btn icon-btn-sm" type="button">
+          <svg class="ico ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-layout">
+        <nav class="settings-nav" aria-label="Settings Categories">
+          <button type="button" class="settings-tab active" data-set-tab="providers">
+            <svg class="ico ico-sm"><use href="#i-server"/></svg>
+            <span data-i18n="setTabProviders">مزودو الذكاء الاصطناعي</span>
+          </button>
+          <button type="button" class="settings-tab" data-set-tab="assistant">
+            <svg class="ico ico-sm"><use href="#i-cpu"/></svg>
+            <span data-i18n="setTabPersonas">أسلوب المساعد</span>
+          </button>
+          <button type="button" class="settings-tab" data-set-tab="media">
+            <svg class="ico ico-sm"><use href="#i-image"/></svg>
+            <span data-i18n="setTabMedia">إعدادات الصور</span>
+          </button>
+          <button type="button" class="settings-tab" data-set-tab="privacy">
+            <svg class="ico ico-sm"><use href="#i-shield"/></svg>
+            <span data-i18n="setTabPrivacy">الخصوصية والنسخ</span>
+          </button>
+        </nav>
+
+        <div class="settings-content">
+          <div class="settings-pane active" data-set-pane="providers">
+            <div class="pane-head">
+              <h4 data-i18n="provPaneTitle">المزودون ومفاتيح الاتصال</h4>
+              <p class="muted" data-i18n="provPaneDesc">يمكنك حفظ أكثر من مزود مجاني والتبديل بينهم بسهولة من أعلى الصفحة.</p>
+            </div>
+
+            <label class="field">
+              <span data-i18n="selectProviderLabel">اختر المزود</span>
+              <select id="settings-provider-select"></select>
+            </label>
+
+            <div class="provider-config-card">
+              <div class="provider-config-top">
+                <div>
+                  <strong id="set-prov-title">OpenRouter</strong>
+                  <div id="set-prov-url-hint" class="muted">https://openrouter.ai/api/v1</div>
+                </div>
+                <a id="set-prov-get-key" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-with-ico">
+                  <span data-i18n="getFreeKeyBtn">صفحة المفتاح المجاني</span>
+                  <svg class="ico ico-xs"><use href="#i-external"/></svg>
+                </a>
+              </div>
+
+              <div id="set-custom-fields" class="field-stack hidden">
+                <label class="field">
+                  <span data-i18n="baseUrlLabel">رابط الخدمة (Base URL)</span>
+                  <input id="set-base-url-input" type="text" placeholder="https://api.example.com/v1" />
+                </label>
+              </div>
+
+              <div class="field">
+                <span data-i18n="apiKeyFieldLabel">مفتاح API (يُحفظ على جهازك فقط)</span>
+                <div class="inline-key-row">
+                  <input id="api-key-input" type="password" placeholder="الصق المفتاح هنا..." autocomplete="off" />
+                  <button id="verify-key-btn" class="btn btn-secondary" type="button" data-i18n="testKeyBtn">فحص الاتصال</button>
+                </div>
+                <small id="settings-verify-msg" class="verify-feedback"></small>
+              </div>
+
+              <label class="field">
+                <span data-i18n="overrideModelLabel">اسم نموذج مخصص (اختياري)</span>
+                <input id="custom-model-input" type="text" placeholder="اتركه فارغاً لاستخدام القائمة العلوية..." />
+              </label>
+            </div>
+
+            <div class="configured-providers-summary">
+              <span class="micro-heading" data-i18n="savedProvidersHeading">حالة المزودين على متصفحك</span>
+              <div id="provider-status-chips" class="provider-chips-row"></div>
+            </div>
+          </div>
+
+          <div class="settings-pane hidden" data-set-pane="assistant">
+            <div class="pane-head">
+              <h4 data-i18n="assistantPaneTitle">تخصيص أسلوب الرد</h4>
+              <p class="muted" data-i18n="assistantPaneDesc">حدّد تعليمات ثابتة يتبعها المساعد دائماً في ردوده.</p>
+            </div>
+
+            <label class="field">
+              <span data-i18n="customSysPromptLabel">تعليمات عامة للمساعد</span>
+              <textarea id="system-prompt-input" rows="4" placeholder="مثال: أجب دائماً باختصار ووضوح مع أمثلة عملية..."></textarea>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span><span data-i18n="tempLabel">مستوى الإبداع في الإجابة</span>: <strong id="temp-val">0.7</strong></span>
+                <input id="temp-input" type="range" min="0" max="1.5" step="0.1" value="0.7" />
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-pane hidden" data-set-pane="media">
+            <div class="pane-head">
+              <h4 data-i18n="mediaPaneTitle">توليد الصور المجاني</h4>
+              <p class="muted" data-i18n="mediaPaneDesc">توليد الصور عبر FLUX يعمل مجاناً بدون أي مفتاح. ويمكنك اختيارياً إضافة مفتاح Hugging Face.</p>
+            </div>
+
+            <label class="field">
+              <span data-i18n="hfTokenLabel">مفتاح Hugging Face المجاني (اختياري)</span>
+              <input id="hf-key-input" type="password" placeholder="hf_..." autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="settings-pane hidden" data-set-pane="privacy">
+            <div class="pane-head">
+              <h4 data-i18n="privacyPaneTitle">الخصوصية وخزنة الجلسة المحلية (JSON)</h4>
+              <p class="muted" data-i18n="privacyPaneDesc">تُحفظ مفاتيحك ومحادثاتك ومهاراتك محلياً على جهازك فقط في ملف JSON خاص بصلاحيات محمية (0600) لتعود إليها في أي وقت، بدون أي تخزين سحابي.</p>
+            </div>
+
+            <label class="field">
+              <span data-i18n="persistenceModeLabel">طريقة حفظ الجلسة والمفاتيح</span>
+              <select id="storage-mode-select">
+                <option value="vault" data-i18n="persistVaultOpt">خزنة ملف JSON المحلي على جهازي (يحفظ المفاتيح والمحادثات والذاكرة تلقائياً)</option>
+                <option value="local" data-i18n="persistLocalOpt">ذاكرة المتصفح فقط (بدون كتابة ملف JSON على القرص)</option>
+                <option value="memory" data-i18n="persistRamOpt">وضع التصفح المؤقت (يُمسح كل شيء بمجرد إغلاق النافذة)</option>
+              </select>
+            </label>
+
+            <div id="local-vault-card" class="vault-status-card">
+              <div class="vault-status-top">
+                <div class="vault-title-row">
+                  <svg class="ico ico-sm"><use href="#i-database"/></svg>
+                  <strong data-i18n="vaultCardTitle">ملف الجلسة والمفاتيح المحلي (JSON Vault)</strong>
+                </div>
+                <span id="vault-status-badge" class="zero-pill">متزامن • 0600</span>
+              </div>
+              <code id="vault-path-display" class="vault-path-code" dir="ltr">~/.ephora/session_vault.json</code>
+              <div id="vault-meta-hint" class="muted vault-meta-hint">يُخزن خارج مجلد المشروع لضمان عدم رفعه أبداً إلى Git.</div>
+              <div class="vault-actions-row">
+                <button id="vault-sync-now-btn" class="btn btn-secondary btn-sm btn-with-ico" type="button">
+                  <svg class="ico ico-xs"><use href="#i-refresh"/></svg>
+                  <span data-i18n="vaultSyncNowBtn">مزامنة الآن</span>
+                </button>
+                <button id="vault-reveal-btn" class="btn btn-ghost btn-sm btn-with-ico" type="button">
+                  <svg class="ico ico-xs"><use href="#i-folder"/></svg>
+                  <span data-i18n="vaultRevealBtn">فتح المجلد</span>
+                </button>
+                <button id="vault-copy-path-btn" class="btn btn-ghost btn-sm btn-with-ico" type="button">
+                  <svg class="ico ico-xs"><use href="#i-copy"/></svg>
+                  <span data-i18n="vaultCopyPathBtn">نسخ المسار</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span data-i18n="mgmtKeyLabel">مفتاح إدارة OpenRouter (اختياري — لصفحة الإحصائيات فقط)</span>
+              <input id="mgmt-key-input" type="password" placeholder="sk-or-v1-..." autocomplete="off" />
+            </label>
+
+            <div class="field">
+              <span data-i18n="portableBackupLabel">نسخة احتياطية لمحادثاتك ومهاراتك</span>
+              <div class="inline-key-row">
+                <button id="backup-export-btn" class="btn btn-secondary btn-with-ico" type="button">
+                  <svg class="ico ico-sm"><use href="#i-download"/></svg>
+                  <span data-i18n="exportBackupBtn">حفظ نسخة على جهازي</span>
+                </button>
+                <button id="backup-import-btn" class="btn btn-ghost btn-with-ico" type="button">
+                  <svg class="ico ico-sm"><use href="#i-upload"/></svg>
+                  <span data-i18n="importBackupBtn">استعادة نسخة</span>
+                </button>
+                <input id="backup-file-input" type="file" accept=".json" class="hidden" />
+              </div>
+            </div>
+
+            <div class="danger-zone">
+              <div>
+                <strong data-i18n="dangerWipeTitle">مسح جميع البيانات من المتصفح</strong>
+                <small data-i18n="dangerWipeDesc">يحذف كل المحادثات والمفاتيح المحفوظة في هذا المتصفح فوراً.</small>
+              </div>
+              <button id="modal-wipe-btn" class="btn btn-danger btn-with-ico" type="button">
+                <svg class="ico ico-sm"><use href="#i-trash"/></svg>
+                <span data-i18n="wipeAllBtn">مسح الكل</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="open-wizard-from-settings" class="btn btn-ghost" type="button" data-i18n="openKeyTutorialBtn">شرح استخراج مفتاح مجاني</button>
+        <div class="wiz-spacer"></div>
+        <button id="save-settings-btn" class="btn btn-primary" type="button" data-i18n="saveChangesBtn">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: COMMAND PALETTE (Cmd/Ctrl + K) -->
+  <div id="cmd-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal cmd-palette-modal">
+      <div class="cmd-input-wrap">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="cmd-search-input" type="text" placeholder="ابحث عن أمر، قسم، أو مزود..." data-i18n-placeholder="cmdSearchPlaceholder" autocomplete="off" />
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: LOCAL WORKSPACE PROJECT FILES PICKER (DESKTOP CONTEXT) -->
+  <div id="workspace-files-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ws-modal-title">
+    <div class="modal ws-files-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="cap-icon-box cyan"><svg class="ico"><use href="#i-folder"/></svg></div>
+          <div>
+            <h3 id="ws-modal-title" data-i18n="wsModalTitle">إرفاق ملفات من مشروعك المحلي</h3>
+            <span class="muted" data-i18n="wsModalSub">تُقرأ الملفات محلياً على جهازك وتُحجب ملفات المفاتيح (.env) تلقائياً.</span>
+          </div>
+        </div>
+        <button id="close-ws-modal-btn" class="icon-btn icon-btn-sm" type="button">
+          <svg class="ico ico-sm"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body ws-modal-body">
+        <div class="inline-key-row">
+          <input id="ws-folder-input" type="text" dir="ltr" placeholder="/path/to/your/project" />
+          <button id="ws-pick-native-btn" class="btn btn-ghost btn-sm hidden" type="button" data-i18n="wsPickFolderBtn">اختيار مجلد</button>
+          <button id="ws-load-folder-btn" class="btn btn-secondary btn-sm btn-with-ico" type="button">
+            <svg class="ico ico-xs"><use href="#i-refresh"/></svg>
+            <span data-i18n="wsLoadFolderBtn">عرض الملفات</span>
+          </button>
+        </div>
+
+        <div class="thread-search-wrap">
+          <svg class="ico search-ico"><use href="#i-search"/></svg>
+          <input id="ws-file-search" type="text" placeholder="ابحث عن ملف (مثال: app.py أو README.md)..." data-i18n-placeholder="wsSearchPlaceholder" />
+        </div>
+
+        <div id="ws-files-list" class="ws-files-list" role="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=3.3"></script>
+</body>
+</html>

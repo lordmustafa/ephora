@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ephora — تطبيق الذكاء الاصطناعي المحلي ومفتوح المصدر للديسكتوب والويب</title>
+  <meta name="description" content="Ephora: تطبيق ديسكتوب وويب مفتوح المصدر يربط جميع مزودات الذكاء الاصطناعي المجانية والمحلية مع خزنة جلسة JSON محمية، ملفات المشروع المحلي، وتوليد الصور والفيديو متعدد الصيغ." />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 22.1 24 17.6 24 12.3 24 5.67 18.63 0.3 12 0.3z"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="14" height="14" rx="2"/><polygon points="22 7 16 12 22 17 22 7"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+    </symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="9" height="9" rx="1.5"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </symbol>
+  </svg>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./icon.svg" alt="Ephora Logo" />
+        <span>Ephora</span>
+        <span class="badge-pill">v3.0 Desktop</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#providers" data-i18n="navProviders">المزودات المدعومة</a>
+        <a href="#install" data-i18n="navInstall">التثبيت كديسكتوب</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-btn" class="btn btn-secondary btn-sm" type="button">
+          <svg class="ico ico-sm"><use href="#i-globe"/></svg>
+          <span id="lang-label">EN</span>
+        </button>
+        <button id="theme-btn" class="btn btn-secondary btn-sm" type="button" aria-label="Toggle Theme">
+          <svg class="ico ico-sm"><use href="#i-sun"/></svg>
+        </button>
+        <a href="https://github.com/lordmustafa/ephora" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg class="ico ico-sm"><use href="#i-github"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <svg class="ico ico-sm"><use href="#i-shield"/></svg>
+          <span data-i18n="heroBadge">مفتوح المصدر • يعمل محلياً كديسكتوب مع خزنة JSON محمية (0600)</span>
+        </div>
+
+        <h1>
+          <span data-i18n="heroTitle1">تطبيق ذكاء اصطناعي محلي يجمع كل المزودات في</span>
+          <span class="gradient-text" data-i18n="heroTitle2">مساحة ديسكتوب واحدة</span>
+        </h1>
+
+        <p class="hero-sub" data-i18n="heroDesc">
+          اربط OpenRouter وGoogle Gemini وGroq وOllama المحلي وغيرها مجاناً، أرفق ملفات مشاريعك المحلية مباشرة، ابْنِ مهارات ومسارات عمل بالذكاء الاصطناعي، وصدّر مشاهد الفيديو بصيغ MP4 وWebM وGIF — مع حفظ مفاتيحك وجلستك محلياً في ملف JSON خاص على جهازك فقط.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#install" class="btn btn-primary">
+            <svg class="ico"><use href="#i-download"/></svg>
+            <span data-i18n="ctaInstall">تشغيل تطبيق الديسكتوب</span>
+          </a>
+          <a href="https://github.com/lordmustafa/ephora" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg class="ico"><use href="#i-github"/></svg>
+            <span data-i18n="ctaRepo">تصفح الكود المصدري</span>
+          </a>
+        </div>
+
+        <!-- Interactive Desktop Mockup -->
+        <div class="desktop-showcase">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+
+            <div class="window-tabs" role="tablist">
+              <button class="preview-tab active" data-pane="chat" type="button">
+                <svg class="ico ico-sm"><use href="#i-folder"/></svg>
+                <span data-i18n="tabChat">ملفات المشروع والمعاينة</span>
+              </button>
+              <button class="preview-tab" data-pane="vault" type="button">
+                <svg class="ico ico-sm"><use href="#i-database"/></svg>
+                <span data-i18n="tabVault">خزنة الجلسة JSON</span>
+              </button>
+              <button class="preview-tab" data-pane="video" type="button">
+                <svg class="ico ico-sm"><use href="#i-video"/></svg>
+                <span data-i18n="tabVideo">تصدير الفيديو متعدد الصيغ</span>
+              </button>
+            </div>
+
+            <span class="badge-pill">~/.ephora/session_vault.json</span>
+          </div>
+
+          <div class="window-body">
+            <!-- Pane 1: Workspace Files & Live Preview -->
+            <div class="preview-pane active" id="pane-chat">
+              <div class="mock-card">
+                <div class="mock-chip-row">
+                  <span class="file-chip">@app.py (124 KB)</span>
+                  <span class="file-chip">@desktop.py (6.2 KB)</span>
+                </div>
+                <p data-i18n="mockChatPrompt">
+                  <strong>أنت:</strong> راجع ملفات المشروع المرفقة وصمّم لي لوحة مراقبة تفاعلية للأداء في المعاينة الحية.
+                </p>
+                <p class="muted" data-i18n="mockChatReply">
+                  <strong>Ephora (Gemini 3.5 Flash • 310 tok/s):</strong> تم تحليل الملفات المحلية بدون رفعها لأي خادم تخزين، وإليك المعاينة الحية التفاعلية جاهزة للتجربة الجانبية...
+                </p>
+              </div>
+              <pre class="mock-code"><code># Local Workspace Context Guard
+# Automatically blocks .env &amp; secret keys
+POST /api/workspace/list
+POST /api/workspace/read
+
+Shortcuts:
+  Cmd + K       Command Palette
+  Cmd + Shift+F Attach Project Files
+  Cmd + .       Companion Focus Mode
+  Cmd + ,       JSON Vault Settings</code></pre>
+            </div>
+
+            <!-- Pane 2: Local JSON Vault -->
+            <div class="preview-pane" id="pane-vault">
+              <div class="mock-card">
+                <h3 data-i18n="mockVaultTitle">استمرارية كاملة بدون أي سحابة خارجية</h3>
+                <p class="muted" data-i18n="mockVaultDesc">
+                  تُحفظ جميع المفاتيح التي أضفتها، ملخصات الذاكرة، المحادثات، المهارات، ومسارات العمل تلقائياً في ملف JSON محلي بصلاحيات مالك الجهاز فقط (chmod 0600) خارج مجلد Git.
+                </p>
+                <div class="mock-chip-row">
+                  <span class="badge-pill">Atomic Write</span>
+                  <span class="badge-pill">chmod 0600</span>
+                  <span class="badge-pill">Zero Cloud DB</span>
+                </div>
+              </div>
+              <pre class="mock-code"><code>// ~/.ephora/session_vault.json
+{
+  "app": "Ephora",
+  "version": "3.0.0",
+  "storageMode": "vault",
+  "activeProvider": "openrouter",
+  "providerConfigs": {
+    "openrouter": { "apiKey": "sk-or-v1-***" },
+    "gemini":     { "apiKey": "AIzaSy***" },
+    "ollama":     { "baseUrl": "http://127.0.0.1:11434/v1" }
+  },
+  "memoryConfig": { "slidingWindow": 12, "autoCompact": true },
+  "threads": [ ... ],
+  "skills": [ ... ],
+  "workflows": [ ... ]
+}</code></pre>
+            </div>
+
+            <!-- Pane 3: Multi-format Video Export -->
+            <div class="preview-pane" id="pane-video">
+              <div class="mock-card">
+                <h3 data-i18n="mockVideoTitle">توليد مشاهد فيديو وصور وتصدير بـ 5 صيغ</h3>
+                <p class="muted" data-i18n="mockVideoDesc">
+                  ولّد مشاهد فيديو متحركة مع سيناريو الإخراج عبر أي مزود مجاني متصل، وحمّل النتيجة مباشرة بصيغة MP4 أو WebM عالي الدقة أو GIF متحرك أو مشغل HTML5 أو SVG.
+                </p>
+                <div class="mock-chip-row">
+                  <span class="file-chip">MP4 (.mp4)</span>
+                  <span class="file-chip">HD WebM (.webm)</span>
+                  <span class="file-chip">Animated GIF (.gif)</span>
+                  <span class="file-chip">HTML5 (.html)</span>
+                  <span class="file-chip">Vector (.svg)</span>
+                </div>
+              </div>
+              <pre class="mock-code"><code>Export Pipeline (100% Local &amp; In-Memory):
+  - MP4 / WebM : 30fps Canvas Stream MediaRecorder
+  - GIF89a     : Stateless Pillow BytesIO Quantizer
+  - HTML5      : Self-contained Interactive Player
+  - Vector SVG : Crisp Lossless SMIL Scene</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featHeading">مصمم ليجمع أفضل خصائص تطبيقات الديسكتوب الحديثة</h2>
+          <p data-i18n="featSub">مستوحى من تجربة Claude Desktop وChatGPT Desktop وAntigravity مع تحكم كامل ببياناتك ومفاتيحك على جهازك.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box emerald"><svg class="ico"><use href="#i-database"/></svg></div>
+            <h3 data-i18n="f1Title">خزنة جلسة ومفاتيح JSON محلية</h3>
+            <p data-i18n="f1Desc">تُحفظ مفاتيح الـ API وملخصات الذاكرة والمحادثات تلقائياً في ملف ~/.ephora/session_vault.json بصلاحيات 0600 لتعود لعملك فوراً عند فتح التطبيق.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box cyan"><svg class="ico"><use href="#i-folder"/></svg></div>
+            <h3 data-i18n="f2Title">ربط ملفات المشروع المحلي والسحب والإفلات</h3>
+            <p data-i18n="f2Desc">تصفّح ملفات مشروعك البرمجي وأرفقها مباشرة في المحادثة (⌘⇧F) مع حجب تلقائي لملفات المفاتيح الحساسة مثل .env.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box"><svg class="ico"><use href="#i-minimize"/></svg></div>
+            <h3 data-i18n="f3Title">تطبيق ديسكتوب ووضع المرافق المصغر</h3>
+            <p data-i18n="f3Desc">شغّله كتطبيق macOS أصلي (Ephora.app) أو على Windows وLinux مع وضع النافذة المصغرة (⌘.) وتثبيت النافذة بالواجهة أثناء البرمجة.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box violet"><svg class="ico"><use href="#i-sparkles"/></svg></div>
+            <h3 data-i18n="f4Title">بناء المهارات ومسارات العمل بالذكاء الاصطناعي</h3>
+            <p data-i18n="f4Desc">صف هدفك بسطر واحد ليصمم الذكاء الاصطناعي المتصل مهارات مخصصة (/slash) أو مسارات عمل متعددة الخطوات تلقائياً.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box cyan"><svg class="ico"><use href="#i-code"/></svg></div>
+            <h3 data-i18n="f5Title">معاينة حية للأكواد والواجهات والمخططات</h3>
+            <p data-i18n="f5Desc">جرّب واجهات HTML التفاعلية ورسوم SVG ومخططات Mermaid وجداول Markdown في لوحة معاينة جانبية فورية مع إدارة ذكية لذاكرة السياق.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box emerald"><svg class="ico"><use href="#i-video"/></svg></div>
+            <h3 data-i18n="f6Title">توليد الصور ومشاهد الفيديو بصيغ متعددة</h3>
+            <p data-i18n="f6Desc">ارسم صوراً مجانية وولّد مشاهد فيديو متحركة مع سيناريو الإخراج وحمّلها بصيغ MP4 وWebM وGIF وHTML5 وSVG بضغطة زر.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="providers" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="provHeading">يدعم جميع مزودات الذكاء الاصطناعي المجانية والمحلية</h2>
+          <p data-i18n="provSub">يتضمن التطبيق دليلاً تفاعلياً للنماذج المجانية والمدفوعة وجولة تعليمية من 4 خطوات لفتح حساب وربط كل مزود.</p>
+        </div>
+
+        <div class="providers-grid">
+          <div class="prov-tile"><strong>OpenRouter</strong><span data-i18n="p1">+15 نموذجاً مجانياً ومئات النماذج المتقدمة</span></div>
+          <div class="prov-tile"><strong>Google Gemini</strong><span data-i18n="p2">حصة مجانية سخية وذاكرة مليون توكن</span></div>
+          <div class="prov-tile"><strong>Local Ollama</strong><span data-i18n="p3">يعمل محلياً 100% على جهازك بدون إنترنت</span></div>
+          <div class="prov-tile"><strong>GroqCloud</strong><span data-i18n="p4">سرعة استجابة فائقة +500 توكن/ثانية</span></div>
+          <div class="prov-tile"><strong>Cerebras</strong><span data-i18n="p5">شرائح Wafer-Scale بحصة يومية مجانية</span></div>
+          <div class="prov-tile"><strong>Mistral AI</strong><span data-i18n="p6">نماذج Codestral وPixtral بخطة مجانية</span></div>
+          <div class="prov-tile"><strong>GitHub Models</strong><span data-i18n="p7">مجاني باستخدام حساب GitHub العادي</span></div>
+          <div class="prov-tile"><strong>Pollinations &amp; HF</strong><span data-i18n="p8">توليد صور FLUX ومشاهد مرئية مفتوحة</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="instHeading">شغّل Ephora على جهازك خلال ثوانٍ</h2>
+          <p data-i18n="instSub">يعمل على macOS وWindows وLinux كنافذة ديسكتوب مستقلة أو في المتصفح المحلي.</p>
+        </div>
+
+        <div class="install-box">
+          <div class="install-head">
+            <span>Terminal — macOS / Linux / Windows</span>
+            <button id="copy-cmd-btn" class="btn btn-secondary btn-sm" type="button">
+              <svg class="ico ico-sm"><use href="#i-copy"/></svg>
+              <span id="copy-cmd-label">Copy</span>
+            </button>
+          </div>
+          <pre id="install-code" class="install-pre"><code>git clone https://github.com/lordmustafa/ephora.git
+cd ephora
+pip install -r requirements.txt
+
+<span class="cmd-comment"># 1. Launch Ephora Local Desktop Window immediately:</span>
+python3 desktop.py
+
+<span class="cmd-comment"># 2. Build double-clickable native Desktop App (dist/Ephora.app on macOS):</span>
+python3 build_desktop.py</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="./icon.svg" alt="Ephora" style="width:26px;height:26px" />
+        <span>Ephora — MIT Open-Source License</span>
+      </div>
+      <div>
+        <a href="https://github.com/lordmustafa/ephora" target="_blank" rel="noopener noreferrer">github.com/lordmustafa/ephora</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const DICT = {
+        ar: {
+          navFeatures: "المميزات",
+          navProviders: "المزودات المدعومة",
+          navInstall: "التثبيت كديسكتوب",
+          heroBadge: "مفتوح المصدر • يعمل محلياً كديسكتوب مع خزنة JSON محمية (0600)",
+          heroTitle1: "تطبيق ذكاء اصطناعي محلي يجمع كل المزودات في",
+          heroTitle2: "مساحة ديسكتوب واحدة",
+          heroDesc: "اربط OpenRouter وGoogle Gemini وGroq وOllama المحلي وغيرها مجاناً، أرفق ملفات مشاريعك المحلية مباشرة، ابْنِ مهارات ومسارات عمل بالذكاء الاصطناعي، وصدّر مشاهد الفيديو بصيغ MP4 وWebM وGIF — مع حفظ مفاتيحك وجلستك محلياً في ملف JSON خاص على جهازك فقط.",
+          ctaInstall: "تشغيل تطبيق الديسكتوب",
+          ctaRepo: "تصفح الكود المصدري",
+          tabChat: "ملفات المشروع والمعاينة",
+          tabVault: "خزنة الجلسة JSON",
+          tabVideo: "تصدير الفيديو متعدد الصيغ",
+          mockVaultTitle: "استمرارية كاملة بدون أي سحابة خارجية",
+          mockVaultDesc: "تُحفظ جميع المفاتيح التي أضفتها، ملخصات الذاكرة، المحادثات، المهارات، ومسارات العمل تلقائياً في ملف JSON محلي بصلاحيات مالك الجهاز فقط (chmod 0600) خارج مجلد Git.",
+          mockVideoTitle: "توليد مشاهد فيديو وصور وتصدير بـ 5 صيغ",
+          mockVideoDesc: "ولّد مشاهد فيديو متحركة مع سيناريو الإخراج عبر أي مزود مجاني متصل، وحمّل النتيجة مباشرة بصيغة MP4 أو WebM عالي الدقة أو GIF متحرك أو مشغل HTML5 أو SVG.",
+          featHeading: "مصمم ليجمع أفضل خصائص تطبيقات الديسكتوب الحديثة",
+          featSub: "مستوحى من تجربة Claude Desktop وChatGPT Desktop وAntigravity مع تحكم كامل ببياناتك ومفاتيحك على جهازك.",
+          f1Title: "خزنة جلسة ومفاتيح JSON محلية",
+          f1Desc: "تُحفظ مفاتيح الـ API وملخصات الذاكرة والمحادثات تلقائياً في ملف ~/.ephora/session_vault.json بصلاحيات 0600 لتعود لعملك فوراً عند فتح التطبيق.",
+          f2Title: "ربط ملفات المشروع المحلي والسحب والإفلات",
+          f2Desc: "تصفّح ملفات مشروعك البرمجي وأرفقها مباشرة في المحادثة (⌘⇧F) مع حجب تلقائي لملفات المفاتيح الحساسة مثل .env.",
+          f3Title: "تطبيق ديسكتوب ووضع المرافق المصغر",
+          f3Desc: "شغّله كتطبيق macOS أصلي (Ephora.app) أو على Windows وLinux مع وضع النافذة المصغرة (⌘.) وتثبيت النافذة بالواجهة أثناء البرمجة.",
+          f4Title: "بناء المهارات ومسارات العمل بالذكاء الاصطناعي",
+          f4Desc: "صف هدفك بسطر واحد ليصمم الذكاء الاصطناعي المتصل مهارات مخصصة (/slash) أو مسارات عمل متعددة الخطوات تلقائياً.",
+          f5Title: "معاينة حية للأكواد والواجهات والمخططات",
+          f5Desc: "جرّب واجهات HTML التفاعلية ورسوم SVG ومخططات Mermaid وجداول Markdown في لوحة معاينة جانبية فورية مع إدارة ذكية لذاكرة السياق.",
+          f6Title: "توليد الصور ومشاهد الفيديو بصيغ متعددة",
+          f6Desc: "ارسم صوراً مجانية وولّد مشاهد فيديو متحركة مع سيناريو الإخراج وحمّلها بصيغ MP4 وWebM وGIF وHTML5 وSVG بضغطة زر.",
+          provHeading: "يدعم جميع مزودات الذكاء الاصطناعي المجانية والمحلية",
+          provSub: "يتضمن التطبيق دليلاً تفاعلياً للنماذج المجانية والمدفوعة وجولة تعليمية من 4 خطوات لفتح حساب وربط كل مزود.",
+          p1: "+15 نموذجاً مجانياً ومئات النماذج المتقدمة",
+          p2: "حصة مجانية سخية وذاكرة مليون توكن",
+          p3: "يعمل محلياً 100% على جهازك بدون إنترنت",
+          p4: "سرعة استجابة فائقة +500 توكن/ثانية",
+          p5: "شرائح Wafer-Scale بحصة يومية مجانية",
+          p6: "نماذج Codestral وPixtral بخطة مجانية",
+          p7: "مجاني باستخدام حساب GitHub العادي",
+          p8: "توليد صور FLUX ومشاهد مرئية مفتوحة",
+          instHeading: "شغّل Ephora على جهازك خلال ثوانٍ",
+          instSub: "يعمل على macOS وWindows وLinux كنافذة ديسكتوب مستقلة أو في المتصفح المحلي."
+        },
+        en: {
+          navFeatures: "Features",
+          navProviders: "Providers",
+          navInstall: "Desktop Install",
+          heroBadge: "Open-Source • Local-First Desktop App with Protected 0600 JSON Vault",
+          heroTitle1: "Every Free & Local AI Provider Unified in",
+          heroTitle2: "One Native Desktop Workspace",
+          heroDesc: "Connect OpenRouter, Google Gemini, Groq, Local Ollama, and more at $0. Attach local project files directly, generate AI skills & workflows, render live HTML/SVG/Mermaid previews, and export videos in MP4, WebM, and GIF — with your keys and memory safely persisted in a private local JSON vault.",
+          ctaInstall: "Run Desktop App",
+          ctaRepo: "View Source on GitHub",
+          tabChat: "Project Files & Preview",
+          tabVault: "Local JSON Vault",
+          tabVideo: "Multi-Format Video Export",
+          mockVaultTitle: "Seamless Continuity with Zero Cloud Databases",
+          mockVaultDesc: "Your added API keys, memory summaries, threads, skills, and workflows auto-sync to ~/.ephora/session_vault.json with owner-only 0600 permissions outside Git.",
+          mockVideoTitle: "AI Video Scenes & Multi-Format Exporter",
+          mockVideoDesc: "Synthesize animated scenes + director storyboards via any connected provider and download as MP4, HD WebM, Animated GIF, standalone HTML5, or Vector SVG.",
+          featHeading: "Engineered with Modern AI Desktop Superpowers",
+          featSub: "Inspired by Claude Desktop, ChatGPT Desktop, and Antigravity — 100% open-source and under your local control.",
+          f1Title: "Protected Local JSON Session Vault",
+          f1Desc: "Automatically persists API secrets, conversation memory summaries, skills, and workflows in ~/.ephora/session_vault.json (chmod 0600) across restarts.",
+          f2Title: "Local Workspace Files & Drag-and-Drop",
+          f2Desc: "Browse and attach code files straight from your project directory (Cmd+Shift+F) with automatic .env and secret file blocking.",
+          f3Title: "Native Desktop Bundle & Companion Mode",
+          f3Desc: "Build a native macOS Ephora.app bundle or Windows/Linux launcher with Compact Companion Mode (Cmd+.) and Always-on-Top window pinning.",
+          f4Title: "AI-Generated Skills & Pipelines",
+          f4Desc: "Describe any workflow in one sentence and let your connected AI generate custom /slash skills and multi-step pipelines automatically.",
+          f5Title: "Split-Pane Live HTML, SVG & Mermaid Preview",
+          f5Desc: "Test interactive single-file apps, vector graphics, Mermaid diagrams, and GFM tables side-by-side with sliding-window memory compaction.",
+          f6Title: "Multi-Provider Images & 5-Format Video",
+          f6Desc: "Generate raster/vector artwork and export animated video scenes directly as MP4, WebM, GIF89a, HTML5 Player, or SVG.",
+          provHeading: "9+ Free, Cloud & Offline Local AI Providers",
+          provSub: "Includes an interactive Free vs. Paid Models Explorer and a 4-step account & API key onboarding walkthrough for every provider.",
+          p1: "15+ free models & 300+ flagship models",
+          p2: "Generous free developer tier & 1M context",
+          p3: "100% offline on your machine • No API key",
+          p4: "500+ tokens/sec ultra-low latency LPU",
+          p5: "Wafer-scale inference • 1M free tok/day",
+          p6: "Codestral & Pixtral free Experiment tier",
+          p7: "Free prototyping with any GitHub account",
+          p8: "Keyless FLUX images & open media spaces",
+          instHeading: "Launch Ephora Desktop in Seconds",
+          instSub: "Runs natively on macOS, Windows, and Linux as a standalone desktop app or local web workspace."
+        }
+      };
+
+      let lang = "ar";
+      const langBtn = document.getElementById("lang-btn");
+      const langLabel = document.getElementById("lang-label");
+      const themeBtn = document.getElementById("theme-btn");
+
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        langLabel.textContent = lang === "ar" ? "EN" : "عربي";
+        const d = DICT[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (d[k]) el.textContent = d[k];
+        });
+      }
+
+      langBtn.addEventListener("click", () => {
+        lang = lang === "ar" ? "en" : "ar";
+        applyLang();
+      });
+
+      themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+      });
+
+      document.querySelectorAll(".preview-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preview-tab").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".preview-pane").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("pane-" + btn.getAttribute("data-pane"))?.classList.add("active");
+        });
+      });
+
+      document.getElementById("copy-cmd-btn").addEventListener("click", () => {
+        const txt = "git clone https://github.com/lordmustafa/ephora.git\ncd ephora\npip install -r requirements.txt\npython3 desktop.py";
+        navigator.clipboard?.writeText(txt);
+        const lbl = document.getElementById("copy-cmd-label");
+        lbl.textContent = lang === "ar" ? "تم النسخ" : "Copied!";
+        setTimeout(() => (lbl.textContent = "Copy"), 1500);
+      });
+    })();
+  </script>
+</body>
+</html>
