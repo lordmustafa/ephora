@@ -9,8 +9,10 @@ auto-persistence) and opens a native desktop window:
 
 import argparse
 import json
+import multiprocessing
 import os
 import platform
+import shutil
 import socket
 import subprocess
 import sys
@@ -23,7 +25,25 @@ from typing import Optional
 
 import uvicorn
 
-BASE_DIR = Path(__file__).resolve().parent
+from app import app as ephora_fastapi_app
+
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+
+
+def ensure_stdio_streams() -> None:
+    """Redirects stdout/stderr to ~/.ephora/desktop.log when running as a frozen GUI app (--noconsole)."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return
+    try:
+        log_dir = Path.home() / ".ephora"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_fp = open(log_dir / "desktop.log", "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None:
+            sys.stdout = log_fp
+        if sys.stderr is None:
+            sys.stderr = log_fp
+    except OSError:
+        pass
 
 
 def is_ephora_running_on_port(port: int) -> bool:
@@ -38,15 +58,16 @@ def is_ephora_running_on_port(port: int) -> bool:
 
 
 def find_free_port(preferred: int = 8000) -> int:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-        if sock.connect_ex(("127.0.0.1", preferred)) != 0:
-            return preferred
+    if preferred > 0:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            if sock.connect_ex(("127.0.0.1", preferred)) != 0:
+                return preferred
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", 0))
         return int(sock.getsockname()[1])
 
 
-def wait_until_server_ready(port: int, timeout_sec: float = 8.0) -> bool:
+def wait_until_server_ready(port: int, timeout_sec: float = 12.0) -> bool:
     deadline = time.monotonic() + timeout_sec
     while time.monotonic() < deadline:
         if is_ephora_running_on_port(port):
@@ -106,6 +127,32 @@ class EphoraDesktopBridge:
             return False
 
 
+def find_windows_browser_executables() -> list[str]:
+    candidates: list[str] = []
+    for cmd_name in ("msedge", "chrome"):
+        found = shutil.which(cmd_name)
+        if found:
+            candidates.append(found)
+    roots = [
+        os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
+        os.environ.get("ProgramFiles", r"C:\Program Files"),
+        os.environ.get("LOCALAPPDATA", ""),
+    ]
+    rel_paths = [
+        r"Microsoft\Edge\Application\msedge.exe",
+        r"Google\Chrome\Application\chrome.exe",
+        r"BraveSoftware\Brave-Browser\Application\brave.exe",
+    ]
+    for r in roots:
+        if not r:
+            continue
+        for rel in rel_paths:
+            full = os.path.join(r, rel)
+            if os.path.isfile(full) and full not in candidates:
+                candidates.append(full)
+    return candidates
+
+
 def launch_native_app_window(url: str, width: int = 1380, height: int = 880) -> bool:
     system = platform.system()
     size_arg = f"--window-size={width},{height}"
@@ -129,12 +176,14 @@ def launch_native_app_window(url: str, width: int = 1380, height: int = 880) -> 
                 except OSError:
                     continue
     elif system == "Windows":
-        for browser_name in ("msedge", "chrome"):
+        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        for binary in find_windows_browser_executables():
             try:
                 subprocess.Popen(
-                    ["cmd", "/c", "start", "", browser_name, f"--app={url}", size_arg],
+                    [binary, f"--app={url}", size_arg],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
+                    creationflags=creation_flags,
                 )
                 return True
             except OSError:
@@ -153,24 +202,53 @@ def launch_native_app_window(url: str, width: int = 1380, height: int = 880) -> 
     return False
 
 
+def run_smoke_test(port: int) -> int:
+    smoke_out = os.getenv("EPHORA_SMOKE_OUT", "").strip()
+    if not wait_until_server_ready(port, timeout_sec=15.0):
+        msg = "SMOKE_TEST_FAIL: Local FastAPI server did not become ready in time."
+        print(msg)
+        if smoke_out:
+            Path(smoke_out).write_text(msg, encoding="utf-8")
+        return 1
+    with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5.0) as resp:
+        html = resp.read().decode("utf-8", errors="replace")
+        if resp.status != 200 or "Ephora" not in html:
+            msg = "SMOKE_TEST_FAIL: Root UI HTML check failed."
+            print(msg)
+            if smoke_out:
+                Path(smoke_out).write_text(msg, encoding="utf-8")
+            return 1
+    msg = f"SMOKE_TEST_OK: Ephora Desktop verified on http://127.0.0.1:{port}"
+    print(msg)
+    if smoke_out:
+        Path(smoke_out).write_text(msg, encoding="utf-8")
+    return 0
+
+
 def main() -> None:
-    os.chdir(str(BASE_DIR))
+    ensure_stdio_streams()
+    try:
+        os.chdir(str(BASE_DIR))
+    except OSError:
+        pass
+
     parser = argparse.ArgumentParser(description="Ephora Local Desktop Application")
     parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "8000")), help="Preferred local loopback port")
     parser.add_argument("--new-port", action="store_true", help="Always allocate a fresh port instead of reusing running local server")
     parser.add_argument("--companion", action="store_true", help="Launch in compact 500x780 Companion Window dimensions")
     parser.add_argument("--headless", action="store_true", help="Start local desktop server without opening a GUI window")
+    parser.add_argument("--smoke-test", action="store_true", help="Boot embedded engine, verify UI and API health, and exit 0")
     args = parser.parse_args()
 
     win_w = 500 if args.companion else 1380
     win_h = 780 if args.companion else 880
 
     reused_existing = False
-    if not args.new_port and is_ephora_running_on_port(args.port):
+    if not args.new_port and not args.smoke_test and is_ephora_running_on_port(args.port):
         port = args.port
         reused_existing = True
     else:
-        port = find_free_port(args.port)
+        port = find_free_port(0 if args.smoke_test else args.port)
 
     url = f"http://127.0.0.1:{port}"
     server_thread: Optional[threading.Thread] = None
@@ -178,11 +256,20 @@ def main() -> None:
     if not reused_existing:
         server_thread = threading.Thread(
             target=uvicorn.run,
-            kwargs={"app": "app:app", "host": "127.0.0.1", "port": port, "log_level": "warning"},
+            kwargs={
+                "app": ephora_fastapi_app,
+                "host": "127.0.0.1",
+                "port": port,
+                "log_level": "warning",
+                "log_config": None,
+            },
             daemon=True,
         )
         server_thread.start()
         wait_until_server_ready(port)
+
+    if args.smoke_test:
+        raise SystemExit(run_smoke_test(port))
 
     vault_path = Path(os.getenv("EPHORA_VAULT_PATH", str(Path.home() / ".ephora" / "session_vault.json"))).expanduser()
     print(f"Ephora Desktop v3.0 running locally at {url}")
@@ -213,7 +300,7 @@ def main() -> None:
         bridge.bind_window(win)
         webview.start()
         sys.exit(0)
-    except ImportError:
+    except Exception:
         if not launch_native_app_window(url, width=win_w, height=win_h):
             webbrowser.open(url)
         if server_thread is not None:
@@ -225,4 +312,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    multiprocessing.freeze_support()
     main()

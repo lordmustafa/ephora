@@ -29,7 +29,9 @@ APP_NAME = "Ephora"
 APP_TAGLINE = "Local-First & Zero-Cloud-Storage Multi-Provider AI Desktop Workspace"
 APP_VERSION = "3.0.0"
 
-BASE_DIR = Path(__file__).resolve().parent
+IS_FROZEN_BUNDLE = bool(getattr(sys, "frozen", False))
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+DEFAULT_WORKSPACE_DIR = Path.home() if IS_FROZEN_BUNDLE else BASE_DIR
 DEFAULT_PROVIDER = "openrouter"
 DEFAULT_FREE_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 
@@ -2763,7 +2765,7 @@ async def get_desktop_info(request: Request) -> JSONResponse:
             "vault_full_path": str(vpath),
             "vault_exists": vpath.is_file(),
             "vault_bytes": vpath.stat().st_size if vpath.is_file() else 0,
-            "default_workspace": str(BASE_DIR),
+            "default_workspace": str(DEFAULT_WORKSPACE_DIR),
         }
     )
 
@@ -2800,7 +2802,7 @@ class WorkspaceReadRequest(BaseModel):
 
 def resolve_safe_workspace_folder(folder_str: Optional[str]) -> Path:
     raw = (folder_str or "").strip()
-    target = Path(raw).expanduser().resolve() if raw else BASE_DIR.resolve()
+    target = Path(raw).expanduser().resolve() if raw else DEFAULT_WORKSPACE_DIR.resolve()
     if not target.exists() or not target.is_dir():
         raise HTTPException(status_code=400, detail=f"المجلد المحدد غير موجود: {raw or target}")
     return target

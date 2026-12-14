@@ -1,0 +1,151 @@
+name: Build Desktop Installers (macOS & Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    name: Build macOS (.dmg & .pkg)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pyinstaller -r requirements.txt
+
+      - name: Run unit tests
+        run: python3 -m unittest -v test_app.py
+
+      - name: Build standalone macOS app and installers
+        run: python3 build_desktop.py --standalone
+
+      - name: Smoke-test compiled macOS Ephora.app binary
+        run: |
+          ./dist/Ephora.app/Contents/MacOS/Ephora --smoke-test
+          ls -lh dist/Ephora-macOS.dmg dist/Ephora-macOS-Installer.pkg dist/Ephora-macOS.zip
+
+      - name: Upload macOS installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-installers
+          path: |
+            dist/Ephora-macOS.dmg
+            dist/Ephora-macOS-Installer.pkg
+            dist/Ephora-macOS.zip
+          if-no-files-found: error
+
+  build-windows:
+    name: Build Windows (.exe & .zip)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ensure Inno Setup 6 is available
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest -v test_app.py
+
+      - name: Build standalone Windows executable and Setup.exe installer
+        run: python build_desktop.py --standalone
+
+      - name: Smoke-test compiled Windows Ephora.exe binary
+        shell: pwsh
+        run: |
+          $env:EPHORA_SMOKE_OUT = "$PWD\smoke_result.txt"
+          $proc = Start-Process -FilePath ".\dist\Ephora\Ephora.exe" -ArgumentList "--smoke-test" -Wait -PassThru
+          if (Test-Path "$PWD\smoke_result.txt") {
+            Get-Content "$PWD\smoke_result.txt"
+          }
+          if ($proc.ExitCode -ne 0) {
+            throw "Windows Ephora.exe smoke test exited with code $($proc.ExitCode)"
+          }
+          if (-not (Select-String -Path "$PWD\smoke_result.txt" -Pattern "SMOKE_TEST_OK" -Quiet)) {
+            throw "SMOKE_TEST_OK marker not found in smoke_result.txt"
+          }
+          Get-ChildItem dist\Ephora-Windows-Setup.exe, dist\Ephora-Windows-Portable.zip
+
+      - name: Upload Windows installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installers
+          path: |
+            dist/Ephora-Windows-Setup.exe
+            dist/Ephora-Windows-Portable.zip
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release Installers
+    needs: [build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum Ephora-macOS.dmg Ephora-macOS-Installer.pkg Ephora-macOS.zip Ephora-Windows-Setup.exe Ephora-Windows-Portable.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v3.0.0' }}
+          name: "Ephora Desktop v3.0.0 — macOS & Windows Installers"
+          make_latest: "true"
+          body: |
+            ## Ephora Desktop v3.0.0 — Official Native Installers
+
+            Self-contained desktop installers requiring **zero Python installation**:
+
+            ### macOS (macOS 12 Monterey or newer)
+            - **`Ephora-macOS.dmg`** — Disk Image Installer (Open and drag **Ephora** to **Applications**)
+            - **`Ephora-macOS-Installer.pkg`** — Guided macOS Package Installer
+            - **`Ephora-macOS.zip`** — Direct macOS `.app` Bundle Archive
+
+            > **First launch note on macOS**: Because Ephora is open-source and community-built without a paid Apple Developer ID certificate, if macOS shows an unverified developer prompt on first launch, right-click **Ephora.app** in `/Applications` and click **Open** (or allow it in **System Settings -> Privacy & Security**).
+
+            ### Windows (Windows 10 & Windows 11 64-bit)
+            - **`Ephora-Windows-Setup.exe`** — Standard Windows Setup Wizard (creates Start Menu & optional Desktop shortcuts + Uninstaller, no Admin required)
+            - **`Ephora-Windows-Portable.zip`** — Portable folder (unzip anywhere and run `Ephora.exe`)
+          files: |
+            release-assets/Ephora-macOS.dmg
+            release-assets/Ephora-macOS-Installer.pkg
+            release-assets/Ephora-macOS.zip
+            release-assets/Ephora-Windows-Setup.exe
+            release-assets/Ephora-Windows-Portable.zip
+            release-assets/SHA256SUMS.txt
