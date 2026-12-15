@@ -327,8 +327,9 @@ class EphoraWorkspaceTests(unittest.TestCase):
                 )
                 self.assertEqual(put_res.status_code, 200)
                 self.assertTrue(vault_file.is_file())
-                file_mode = stat.S_IMODE(vault_file.stat().st_mode)
-                self.assertEqual(file_mode, 0o600)
+                if os.name != "nt":
+                    file_mode = stat.S_IMODE(vault_file.stat().st_mode)
+                    self.assertEqual(file_mode, 0o600)
 
                 read_back = self.client.get("/api/vault")
                 self.assertEqual(read_back.status_code, 200)
