@@ -282,7 +282,21 @@ a {
   justify-content: center;
   gap: 0.75rem;
   flex-wrap: wrap;
-  margin-bottom: 2.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.hero-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 2.3rem;
+  transition: color 0.15s ease;
+}
+.hero-more-link:hover {
+  color: var(--accent);
 }
 
 /* INTERACTIVE DESKTOP APP WINDOW MOCKUP */
@@ -562,10 +576,122 @@ a {
   flex-shrink: 0;
 }
 
+/* OS INSTALLER DOWNLOAD CARDS */
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  max-width: 860px;
+  margin: 0 auto 1.4rem;
+}
+
+.os-card {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.os-card:hover,
+.os-card.recommended {
+  border-color: var(--accent);
+}
+.os-card.recommended {
+  box-shadow: 0 12px 34px rgba(99, 102, 241, 0.16);
+}
+
+.os-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.os-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.os-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.os-icon-box.win {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+.os-icon-box .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.os-title-wrap h3 {
+  font-size: 1.12rem;
+  line-height: 1.25;
+  direction: ltr;
+}
+.os-sub-meta {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  direction: ltr;
+}
+
+.os-dl-btn {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  font-size: 0.92rem;
+}
+
+.os-alt-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.alt-dl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--panel-alt);
+  color: var(--text-sec);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.alt-dl-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.os-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 /* QUICK START TERMINAL */
 .install-box {
   width: 100%;
-  max-width: 720px;
+  max-width: 860px;
   margin: 0 auto;
   background: var(--code-bg);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -699,10 +825,27 @@ a {
   .hero-cta {
     flex-direction: column;
     align-items: stretch;
-    margin-bottom: 1.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .hero-more-link {
+    margin-bottom: 1.7rem;
   }
   .hero-cta .btn {
     width: 100%;
+  }
+  .downloads-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+  .os-card {
+    padding: 1.05rem;
+  }
+  .install-head {
+    flex-wrap: wrap;
+    padding: 0.55rem 0.75rem;
+  }
+  .install-modes {
+    flex-wrap: wrap;
   }
   .window-bar {
     padding: 0.55rem 0.75rem;

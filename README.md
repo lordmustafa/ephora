@@ -2,9 +2,19 @@
 
 **Ephora** *(Ephemeral + Agora)* is an open-source, local-first multi-provider AI desktop application and web workspace built with Python & FastAPI. Connect **9+ free and local AI providers** — **OpenRouter**, **Google Gemini**, **GroqCloud**, **Cerebras**, **Mistral AI**, **GitHub Models**, **Hugging Face**, **Pollinations AI**, **Local Ollama**, or **any Generic OpenAI-Compatible Endpoint** — attach **local project files**, generate **AI Skills and Multi-Step Workflows**, preview **live interactive HTML/SVG/Mermaid artifacts** side-by-side, and export **multi-format AI videos (`MP4`, `WebM`, `GIF`, `HTML5`, `SVG`)**.
 
-- **Official Website (Cloudflare)**: [https://ephora.m0stafa.dev](https://ephora.m0stafa.dev)
+- **Official Website & Downloads (Cloudflare)**: [https://ephora.m0stafa.dev](https://ephora.m0stafa.dev)
 - **GitHub Pages Mirror**: [https://lordmustafa.github.io/ephora/](https://lordmustafa.github.io/ephora/)
+- **Latest Desktop Installers (Releases)**: [https://github.com/lordmustafa/ephora/releases/latest](https://github.com/lordmustafa/ephora/releases/latest)
 - **Source Repository**: [https://github.com/lordmustafa/ephora](https://github.com/lordmustafa/ephora)
+
+---
+
+## Direct Desktop Installers (Zero Python Setup Required)
+
+| Platform | Primary Installer | Alternate Formats | One-Line Terminal Install |
+| --- | --- | --- | --- |
+| **macOS 12+** *(Apple Silicon & Intel)* | [**Ephora-macOS.dmg**](https://github.com/lordmustafa/ephora/releases/latest/download/Ephora-macOS.dmg) | [`.pkg` Installer](https://github.com/lordmustafa/ephora/releases/latest/download/Ephora-macOS-Installer.pkg) · [`.zip` App](https://github.com/lordmustafa/ephora/releases/latest/download/Ephora-macOS.zip) | `curl -fsSL https://ephora.m0stafa.dev/install.sh \| bash` |
+| **Windows 10 / 11** *(64-bit)* | [**Ephora-Windows-Setup.exe**](https://github.com/lordmustafa/ephora/releases/latest/download/Ephora-Windows-Setup.exe) | [Portable `.zip`](https://github.com/lordmustafa/ephora/releases/latest/download/Ephora-Windows-Portable.zip) · [`SHA256SUMS.txt`](https://github.com/lordmustafa/ephora/releases/latest/download/SHA256SUMS.txt) | `irm https://ephora.m0stafa.dev/install.ps1 \| iex` |
 
 ---
 
